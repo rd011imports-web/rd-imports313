@@ -1,311 +1,177 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Painel | RD IMPORTS313</title>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RD IMPORTS313 | Achadinhos e Ofertas</title>
+<meta name="description" content="Achadinhos e ofertas de moda feminina e masculina, tecnologia, beleza, casa e muito mais. Confira na RD IMPORTS313.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#090909;--panel:#151515;--line:#303030;--orange:#ff6a00;--muted:#bdbdbd}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px Arial,sans-serif}.wrap{width:min(1050px,calc(100% - 28px));margin:30px auto}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}h1 span{color:var(--orange)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
-input,textarea,select{width:100%;padding:12px;margin:6px 0 13px;border-radius:8px;border:1px solid #444;background:#0d0d0d;color:white;font:inherit}textarea{min-height:85px}
-label{font-weight:700;font-size:13px}button{border:0;border-radius:8px;background:var(--orange);color:#fff;padding:11px 16px;font-weight:700;cursor:pointer}button.secondary{background:#333}button.danger{background:#a83232}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.product{display:flex;align-items:center;gap:12px;border-top:1px solid #333;padding:12px 0}
-.product img{width:65px;height:65px;object-fit:contain;background:#eee;border-radius:8px}.grow{flex:1}.muted{color:var(--muted);font-size:13px}.hidden{display:none}#status{white-space:pre-wrap;color:#ffd0a8;margin:10px 0}
-.stats-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.stats-head select{width:auto;min-width:170px;margin:0}.stats-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.stat{background:#0d0d0d;border:1px solid #333;border-radius:10px;padding:16px}.stat small{display:block;color:var(--muted);margin-bottom:7px}.stat strong{font-size:1.7rem;color:var(--orange)}.rank-row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #333;padding:12px 2px}.rank-row:first-child{border-top:0}.rank-name{font-weight:700}.rank-count{color:var(--orange);font-weight:800;white-space:nowrap}.stats-note{color:var(--muted);font-size:12px;margin-top:12px}
+:root{--bg:#090909;--panel:#151515;--line:#292929;--orange:#ff6a00;--muted:#bdbdbd}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:#fff;font-family:Montserrat,Arial,sans-serif;line-height:1.5}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}header{position:sticky;top:0;z-index:10;background:#0b0b0b;border-bottom:1px solid #222}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:900;font-size:clamp(1.1rem,3vw,1.6rem);font-style:italic}.brand b{color:var(--orange)}.brand small{display:block;font-size:.68rem;font-style:normal;font-weight:600;border-top:2px solid var(--orange);padding-top:3px}nav{display:flex;align-items:center;gap:22px;font-size:.85rem;font-weight:700}nav a:hover,nav summary:hover{color:var(--orange)}.social-menu{position:relative}.social-menu summary{list-style:none;cursor:pointer;white-space:nowrap}.social-menu summary::-webkit-details-marker{display:none}.social-menu summary:after{content:" ▾";color:var(--orange)}.social-options{position:absolute;top:calc(100% + 12px);right:0;min-width:165px;padding:8px;background:#171717;border:1px solid #333;border-radius:10px;box-shadow:0 12px 28px #0009;display:grid;gap:4px;z-index:20}.social-options a{padding:10px 12px;border-radius:7px;white-space:nowrap}.social-options a:hover{background:#292929;color:var(--orange)}.hero{background:radial-gradient(ellipse at 75% 45%,#5a260d 0,transparent 55%),linear-gradient(110deg,#090909,#1b0d05);padding:65px 0;border-bottom:1px solid #292929}.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;margin:0 0 16px;font-weight:900;font-style:italic}.hero h1 span{color:var(--orange)}.hero p{color:#ddd;max-width:570px;font-size:1.08rem}.cta,.buy{display:inline-flex;justify-content:center;align-items:center;background:linear-gradient(100deg,#ff8a1f,#ff5a00);padding:12px 20px;border-radius:9px;font-weight:800;color:white}.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px auto 8px}.benefits div{background:#151515;border:1px solid #242424;border-radius:12px;padding:15px;text-align:center;color:#eee;font-size:.9rem}.section{padding:34px 0}.section h2{font-size:clamp(1.4rem,4vw,2rem);margin:0 0 18px}.section h2 span{color:var(--orange)}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.filters input,.filters select{background:#151515;color:#fff;border:1px solid #333;border-radius:9px;padding:12px;font:inherit}.filters input{flex:1;min-width:200px}.filters select{min-width:190px}
+.search-wrap{position:relative;display:flex;flex:1;min-width:min(100%,260px)}
+.search-wrap input{width:100%;padding-right:44px}
+.clear-search{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:#303030;color:#fff;cursor:pointer;display:none}
+.clear-search.visible{display:block}
+.search-meta{color:#aaa;font-size:.85rem;margin:-8px 0 16px}
+.search-meta strong{color:var(--orange)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{background:var(--panel);border:1px solid #262626;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.cover{height:245px;background:#f1f1f1;position:relative;display:grid;place-items:center;cursor:pointer}.cover img{width:100%;height:100%;object-fit:contain}.count{position:absolute;right:10px;bottom:10px;background:#111d;color:#fff;padding:5px 9px;border-radius:20px;font-size:.75rem}.info{padding:15px;display:flex;flex-direction:column;gap:9px;flex:1}.category{font-size:.72rem;color:var(--orange);font-weight:800;text-transform:uppercase;letter-spacing:.06em}.info h3{font-size:1.05rem;margin:0}.info p{color:var(--muted);font-size:.87rem;margin:0;flex:1}.price{color:var(--orange);font-size:1.08rem;font-weight:900;margin-top:2px}.buy{margin-top:6px;width:100%}.buy:hover,.cta:hover{filter:brightness(1.12)}.disclosure{color:#aaa;font-size:.78rem;margin-top:12px}.cats{display:flex;gap:10px;flex-wrap:wrap}.cat{background:#171717;border:1px solid #333;color:white;border-radius:30px;padding:10px 16px;font:inherit;cursor:pointer}.cat:hover,.cat.active{border-color:var(--orange);color:var(--orange)}footer{border-top:1px solid #222;color:#aaa;text-align:center;padding:26px 0;font-size:.8rem}.modal{position:fixed;inset:0;background:#000d;z-index:30;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.dialog{width:min(760px,100%);background:#151515;border:1px solid #333;border-radius:16px;padding:16px;position:relative}.close{position:absolute;right:12px;top:10px;background:#333;color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:1.3rem;cursor:pointer}.viewer{height:min(55vh,460px);background:#f4f4f4;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}.viewer img{width:100%;height:100%;object-fit:contain}.gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}.gallery-controls button{background:#292929;color:white;border:1px solid #444;padding:9px 15px;border-radius:8px;cursor:pointer}.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.thumbs button{border:2px solid transparent;background:#eee;border-radius:8px;padding:0;width:65px;height:65px;flex:none;overflow:hidden;cursor:pointer}.thumbs button.active{border-color:var(--orange)}.thumbs img{width:100%;height:100%;object-fit:contain}.modal h3{margin:10px 0 0}.modal .buy{margin-top:14px}
 
-.quick h3.qstep{display:flex;align-items:center;gap:10px;margin:22px 0 6px;font-size:1.05rem}.quick h3.qstep b{background:var(--orange);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;flex:none}
-.quick #qText{min-height:170px}.qstatus{display:none;border-radius:8px;padding:11px 13px;margin:10px 0;background:#1b1204;border:1px solid #5a3200;color:#ffd0a8;white-space:pre-wrap}.qstatus.ok{background:#0e1f10;border-color:#2e6b36;color:#bff0c6}.qstatus.err{background:#2a0e0e;border-color:#7a2b2b;color:#ffc4c4}
-#qChecks{list-style:none;margin:8px 0 14px;padding:0}#qChecks li{padding:5px 0;font-size:14px}#qChecks li.ok{color:#bff0c6}#qChecks li.warn{color:#ffd0a8}
-.qmiss{border-color:var(--orange)!important;box-shadow:0 0 0 2px rgba(255,106,0,.35)}
-.qthumbs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.qthumb{position:relative;width:84px;height:84px;border-radius:8px;overflow:hidden;background:#eee;border:1px solid #444}.qthumb img{width:100%;height:100%;object-fit:cover}.qthumb button{position:absolute;top:2px;right:2px;padding:0;width:22px;height:22px;border-radius:50%;background:#000a;font-size:14px;line-height:1}.qthumb em{position:absolute;left:0;bottom:0;right:0;background:var(--orange);font-size:11px;font-style:normal;text-align:center;font-weight:700}
-@media(max-width:650px){.row{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.stats-cards{grid-template-columns:1fr}}
-</style></head><body><main class="wrap">
-<header><h1>RD IMPORTS<span>313</span> · Painel</h1><button id="logout" class="secondary hidden">Sair</button></header>
-<div id="status">Conectando...</div>
-<section id="login" class="panel hidden"><h2>Entrar no painel</h2><label>E-mail</label><input id="email" type="email" autocomplete="username">
-<label>Senha</label><input id="password" type="password" autocomplete="current-password"><button id="loginBtn">Entrar</button></section>
-<section id="app" class="hidden">
-<section id="quickPanel" class="panel quick"><h2>⚡ Cadastro Rápido</h2>
-<p class="muted">Cadastre um produto em poucos passos. Você confere e corrige tudo antes de publicar.</p>
-<div id="qStatus" class="qstatus" role="status"></div>
-<h3 class="qstep"><b>1</b>Cole a mensagem da Shopee</h3>
-<label for="qText">Cole aqui as informações da Shopee</label>
-<textarea id="qText" placeholder="No app da Shopee, abra o produto, toque em Compartilhar, copie a mensagem e cole aqui."></textarea>
-<div class="row"><button type="button" id="qIdentify">Identificar produto</button><button type="button" id="qClear" class="secondary">Limpar tudo</button></div>
-<div id="qPreview" class="hidden">
-<h3 class="qstep"><b>2</b>Confira os dados</h3>
-<ul id="qChecks"></ul>
-<label for="qNome">Nome do produto</label><input id="qNome" maxlength="140">
-<div class="row"><div><label for="qCat">Categoria</label><select id="qCat"><option value="">— Escolha a categoria —</option><option>Eletrônicos</option><option>Celulares e Acessórios</option><option>Informática</option><option>Suplementos</option><option>Beleza</option><option>Beleza e Cuidados Pessoais</option><option>Moda Feminina</option><option>Moda Masculina</option><option>Moda Infantil</option><option>Calçados</option><option>Bolsas e Mochilas</option><option>Acessórios e Bijuterias</option><option>Casa e Cozinha</option><option>Casa e Decoração</option><option>Cozinha</option><option>Saúde e Bem-estar</option><option>Brinquedos e Infantil</option><option>Pet Shop</option><option>Esporte e Lazer</option><option>Ferramentas</option><option>Automotivo</option><option>Ofertas Especiais</option></select></div><div></div></div>
-<label for="qDesc">Descrição (você pode editar)</label><textarea id="qDesc"></textarea>
-<div class="row"><div><label for="qMin">Preço mínimo (R$)</label><input id="qMin" type="number" min="0" step="0.01"></div><div><label for="qMax">Preço máximo (R$)</label><input id="qMax" type="number" min="0" step="0.01"></div></div>
-<p class="muted" style="margin-top:-6px">Produto com um preço só: deixe o mínimo e o máximo iguais.</p>
-<label for="qLink">Link de afiliado Shopee</label><input id="qLink" type="url">
-<h3 class="qstep"><b>3</b>Escolha as fotos</h3>
-<input id="qImages" type="file" accept="image/*" multiple>
-<p class="muted">Você pode escolher várias fotos, em mais de uma vez. A primeira foto será a capa. Toque no × para remover uma foto.</p>
-<div id="qThumbs" class="qthumbs"></div>
-<h3 class="qstep"><b>4</b>Publique</h3>
-<button type="button" id="qPublish">Publicar na loja</button>
-</div></section>
-<form id="productForm" class="panel"><h2 id="formTitle">Adicionar produto</h2><input id="productId" type="hidden">
-<label>Nome</label><input id="nome" required maxlength="140">
-<div class="row"><div><label>Categoria</label><select id="cat"><option>Eletrônicos</option><option>Celulares e Acessórios</option><option>Informática</option><option>Suplementos</option><option>Beleza</option><option>Beleza e Cuidados Pessoais</option><option>Moda Feminina</option><option>Moda Masculina</option><option>Moda Infantil</option><option>Calçados</option><option>Bolsas e Mochilas</option><option>Acessórios e Bijuterias</option><option>Casa e Cozinha</option><option>Casa e Decoração</option><option>Cozinha</option><option>Saúde e Bem-estar</option><option>Brinquedos e Infantil</option><option>Pet Shop</option><option>Esporte e Lazer</option><option>Ferramentas</option><option>Automotivo</option><option>Ofertas Especiais</option></select></div>
-<div><label>Ativo?</label><select id="ativo"><option value="true">Sim</option><option value="false">Não</option></select></div></div>
-<label>Descrição</label><textarea id="desc"></textarea>
-<div class="row"><div><label>Preço mínimo (R$)</label><input id="precoMin" type="number" min="0" step="0.01" required></div><div><label>Preço máximo (R$)</label><input id="precoMax" type="number" min="0" step="0.01" required></div></div>
-<label>Link de afiliado Shopee</label><input id="link" type="url" required>
-<label>Fotos (selecione várias)</label><input id="images" type="file" accept="image/*" multiple>
-<p class="muted">As fotos serão adicionadas à galeria. A primeira foto enviada será a capa quando o produto ainda não tiver capa.</p>
-<div class="row"><button type="submit" id="saveBtn">Salvar produto</button><button type="button" id="clearBtn" class="secondary">Limpar</button></div></form>
+.social-panel,.support-panel{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px;padding:clamp(22px,4vw,38px);background:linear-gradient(145deg,#171b21,#101317);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.social-copy h2,.support-panel h2{margin:8px 0 12px}
+.social-copy h2 span,.support-panel h2 span{color:var(--orange)}
+.social-copy p,.support-panel p{color:var(--muted);max-width:540px;margin:0 0 22px}
+.tiktok-embed-wrap{display:flex;justify-content:center;min-width:0}
+.tiktok-embed{margin:0!important}
+.whatsapp-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:#20c66b;color:#062b16;padding:15px 22px;border-radius:12px;font-weight:900;box-shadow:0 9px 25px #20c66b30;justify-self:start}
+.whatsapp-cta svg{width:26px;height:26px;fill:currentColor}
+.whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:25;width:62px;height:62px;display:grid;place-items:center;border-radius:50%;background:#20c66b;color:#fff;box-shadow:0 8px 28px #0008;border:2px solid #ffffff30;transition:transform .2s,filter .2s}
+.whatsapp-float:hover{transform:translateY(-4px) scale(1.04);filter:brightness(1.08)}
+.whatsapp-float svg{width:34px;height:34px;fill:currentColor}
+@media(max-width:760px){.social-panel,.support-panel{grid-template-columns:1fr;gap:20px}.whatsapp-float{right:14px;bottom:14px;width:56px;height:56px}.whatsapp-float svg{width:30px;height:30px}}
 
-<section class="panel" id="statsPanel">
- <div class="stats-head"><h2 style="margin:0">Estatísticas de cliques</h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select id="statsPeriod" aria-label="Período das estatísticas"><option value="7">Últimos 7 dias</option><option value="30" selected>Últimos 30 dias</option><option value="all">Todo o período</option></select><button type="button" id="refreshStats" class="secondary">Atualizar</button></div></div>
- <div class="stats-cards"><div class="stat"><small>Total de cliques no período</small><strong id="clickTotal">—</strong></div><div class="stat"><small>Produto mais clicado</small><strong id="topProduct" style="font-size:1.05rem">—</strong></div><div class="stat"><small>Produtos com cliques</small><strong id="productsClicked">—</strong></div></div>
- <h3>Ranking de produtos</h3><div id="clickRanking" class="muted">Carregando estatísticas...</div>
- <p class="stats-note">Contagem de cliques nos botões de acesso à Shopee. Não representa vendas ou comissões confirmadas.</p>
+@media(max-width:760px){nav{gap:10px;font-size:.75rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cover{height:190px}.info{padding:11px}.info h3{font-size:.92rem}.info p{font-size:.8rem}.benefits{grid-template-columns:1fr}.hero{padding:48px 0}}
+@media(max-width:480px){.nav{min-height:66px}nav{gap:8px;flex-wrap:wrap;justify-content:flex-end}.social-options{right:0}.cover{height:155px}.wrap{width:calc(100% - 24px)}}
+
+/* Correção: mantém a área da foto separada da descrição do produto */
+.cover{
+  height:245px;
+  min-height:245px;
+  flex:0 0 245px;
+  overflow:hidden;
+}
+.cover img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+}
+.info{
+  position:relative;
+  z-index:1;
+  min-width:0;
+}
+@media(max-width:760px){
+  .cover{height:190px;min-height:190px;flex-basis:190px}
+}
+@media(max-width:480px){
+  .cover{height:155px;min-height:155px;flex-basis:155px}
+}
+
+</style></head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#inicio">RD IMPORTS<b>313</b><small>Achadinhos e ofertas da Shopee</small></a><nav><a href="#inicio">Início</a><a href="#categorias">Categorias</a><a href="#produtos">Produtos</a><details class="social-menu"><summary>Redes sociais</summary><div class="social-options"><a href="https://www.tiktok.com/@rdimports313oficial" target="_blank" rel="noopener">TikTok ↗</a><a href="https://www.youtube.com/@rdimports-e5q" target="_blank" rel="noopener">YouTube ↗</a></div></details><a href="#suporte">Suporte</a><a href="#sobre">Sobre</a></nav></div></header>
+<main id="inicio"><section class="hero"><div class="wrap"><h1>Achadinhos<br><span>que valem a pena!</span></h1><p>Produtos selecionados de tecnologia, beleza e muito mais. Veja as fotos, confira os detalhes e acesse a oferta na Shopee.</p><a class="cta" href="#produtos">Ver produtos na Shopee →</a></div></section>
+<div class="wrap benefits"><div>🛍️ Links de afiliado Shopee</div><div>🧡 Achadinhos selecionados</div><div>📱 Vitrine otimizada para celular</div></div>
+<section class="section wrap" id="youtube"><h2>Veja também no <span>YouTube</span></h2><p style="color:#bbb;max-width:650px">Acompanhe o canal RD IMPORTS para conferir novidades, demonstrações e achadinhos em vídeo.</p><a class="cta" href="https://www.youtube.com/@rdimports-e5q" target="_blank" rel="noopener">▶ Assistir ao canal RD IMPORTS</a></section>
+<section class="section wrap" id="produtos"><h2>Destaques da <span>RD IMPORTS313</span></h2><div class="filters">
+<div class="search-wrap">
+<input id="search" type="search" placeholder="O que você está procurando? Ex.: ventilador, bolsa, maquiagem..." aria-label="Buscar produtos por nome, descrição ou categoria" autocomplete="off">
+<button id="clearSearch" type="button" class="clear-search" aria-label="Limpar busca" title="Limpar busca">✕</button>
+</div>
+<select id="filter" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option></select>
+</div>
+<p id="searchMeta" class="search-meta" aria-live="polite">Carregando produtos...</p>
+<div class="grid" id="grid"><p>Carregando produtos...</p></div><p class="disclosure">Aviso: esta é uma vitrine de afiliado. Podemos receber comissão por compras realizadas pelos links, sem custo adicional indicado ao comprador. Preços, opções e disponibilidade são definidos pela Shopee e podem mudar.</p></section>
+<section class="section wrap" id="categorias"><h2>Explore por <span>categoria</span></h2><div class="cats" id="cats"></div></section>
+<section class="section wrap" id="tiktok">
+  <div class="social-panel">
+    <div class="social-copy">
+      <span class="category">SIGA A GENTE</span>
+      <h2>RD IMPORTS313 no <span>TikTok</span></h2>
+      <p>Acompanhe nossos vídeos, novidades, demonstrações e achadinhos. Siga o perfil para não perder as próximas ofertas!</p>
+      <a class="cta" href="https://www.tiktok.com/@rdimports313oficial" target="_blank" rel="noopener">Ver perfil no TikTok ↗</a>
+    </div>
+    <div class="tiktok-embed-wrap">
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@rdimports313oficial" data-unique-id="rdimports313oficial" data-embed-type="creator" style="max-width:780px;min-width:288px;">
+        <section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@rdimports313oficial">@rdimports313oficial</a></section>
+      </blockquote>
+    </div>
+  </div>
 </section>
-<section class="panel"><h2>Produtos cadastrados</h2><div id="products">Carregando...</div></section></section>
-</main>
+<section class="section wrap" id="suporte">
+  <div class="support-panel">
+    <div>
+      <span class="category">ATENDIMENTO</span>
+      <h2>Precisa de <span>ajuda?</span></h2>
+      <p>Fale com nosso suporte pelo WhatsApp. Estamos aqui para ajudar com dúvidas sobre nossa vitrine e os produtos divulgados.</p>
+    </div>
+    <a class="whatsapp-cta" href="https://wa.me/5511910562592?text=Ol%C3%A1%21%20Vim%20pelo%20site%20RD%20IMPORTS313%20e%20preciso%20de%20ajuda." target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.87 3 3.04 8.78 3.04 15.9c0 2.28.61 4.5 1.78 6.46L3 29l6.84-1.78a13.1 13.1 0 0 0 6.2 1.56h.01c7.16 0 13-5.79 13-12.9 0-3.45-1.35-6.69-3.8-9.13A12.9 12.9 0 0 0 16.04 3Zm0 23.58h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.24-4.06 1.06 1.08-3.94-.26-.41a10.65 10.65 0 0 1-1.65-5.65c0-5.96 4.88-10.8 10.88-10.8 2.9 0 5.63 1.12 7.68 3.16a10.7 10.7 0 0 1 3.18 7.64c0 5.96-4.88 10.8-10.94 10.8Zm5.98-8.09c-.33-.16-1.94-.95-2.24-1.06-.22-.1-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.71.08-.33-.16-1.39-.51-2.65-1.63-.98-.87-1.64-1.94-1.83-2.27-.19-.32-.02-.5.14-.66.15-.14.33-.38.49-.57.16-.19.22-.32.33-.54.11-.22.06-.41-.03-.57-.08-.16-.74-1.77-1.02-2.42-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.7s1.17 3.13 1.33 3.35c.16.22 2.3 3.5 5.57 4.9.78.33 1.39.53 1.86.68.78.25 1.49.22 2.05.13.63-.09 1.94-.79 2.21-1.55.27-.76.27-1.41.19-1.55-.08-.14-.3-.22-.63-.38Z"/></svg>
+      <span>Conversar pelo WhatsApp</span>
+    </a>
+  </div>
+</section>
+<section class="section wrap" id="sobre"><h2>Sobre a <span>RD IMPORTS313</span></h2><p style="color:#bbb">Uma vitrine de achadinhos e ofertas. Ao clicar em comprar, você será direcionado à Shopee pelo nosso link de afiliado.</p></section></main>
+<footer>© <span id="year"></span> RD IMPORTS313 · Participante do programa de afiliados Shopee.</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Fotos do produto"><div class="dialog"><button class="close" id="close" aria-label="Fechar">×</button><h3 id="modalTitle"></h3><div class="viewer"><img id="large" alt=""></div><div class="gallery-controls"><button id="prev">← Anterior</button><span id="position"></span><button id="next">Próxima →</button></div><div class="thumbs" id="thumbs"></div><a class="buy" id="modalBuy" target="_blank" rel="noopener sponsored">Ver na Shopee →</a></div></div>
+<a class="whatsapp-float" href="https://wa.me/5511910562592?text=Ol%C3%A1%21%20Vim%20pelo%20site%20RD%20IMPORTS313%20e%20preciso%20de%20ajuda." target="_blank" rel="noopener" aria-label="Falar com o suporte pelo WhatsApp" title="Fale com nosso suporte pelo WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.87 3 3.04 8.78 3.04 15.9c0 2.28.61 4.5 1.78 6.46L3 29l6.84-1.78a13.1 13.1 0 0 0 6.2 1.56h.01c7.16 0 13-5.79 13-12.9 0-3.45-1.35-6.69-3.8-9.13A12.9 12.9 0 0 0 16.04 3Zm0 23.58h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.24-4.06 1.06 1.08-3.94-.26-.41a10.65 10.65 0 0 1-1.65-5.65c0-5.96 4.88-10.8 10.88-10.8 2.9 0 5.63 1.12 7.68 3.16a10.7 10.7 0 0 1 3.18 7.64c0 5.96-4.88 10.8-10.94 10.8Zm5.98-8.09c-.33-.16-1.94-.95-2.24-1.06-.22-.1-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.71.08-.33-.16-1.39-.51-2.65-1.63-.98-.87-1.64-1.94-1.83-2.27-.19-.32-.02-.5.14-.66.15-.14.33-.38.49-.57.16-.19.22-.32.33-.54.11-.22.06-.41-.03-.57-.08-.16-.74-1.77-1.02-2.42-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.7s1.17 3.13 1.33 3.35c.16.22 2.3 3.5 5.57 4.9.78.33 1.39.53 1.86.68.78.25 1.49.22 2.05.13.63-.09 1.94-.79 2.21-1.55.27-.76.27-1.41.19-1.55-.08-.14-.3-.22-.63-.38Z"/></svg>
+</a>
+<script async src="https://www.tiktok.com/embed.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const db=window.supabase.createClient("https://pwrwichpjoqbijleprjw.supabase.co","sb_publishable_34R2i1HzSC_R8pu8bbJvWA__tHFAF28"),$=id=>document.getElementById(id);let currentUser=null;
-function status(s){$('status').textContent=s}function show(on){$('login').classList.toggle('hidden',on);$('app').classList.toggle('hidden',!on);$('logout').classList.toggle('hidden',!on)}
-async function verifyAdmin(){const {data,error}=await db.from('admins').select('user_id').eq('user_id',currentUser.id).maybeSingle();if(error)throw error;if(!data)throw Error('Conta sem permissão de administrador.');}
-async function boot(){const {data,error}=await db.auth.getSession();if(error)throw error;currentUser=data.session?.user||null;show(!!currentUser);if(currentUser){await verifyAdmin();status('Acesso administrativo autorizado.');await load();await loadStats()}else status('Entre com seu e-mail e senha.')}
-$('loginBtn').onclick=async()=>{status('Entrando...');const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){status(error.message);return}currentUser=data.user;try{show(true);await verifyAdmin();status('Login autorizado.');await load();await loadStats()}catch(e){await db.auth.signOut();show(false);status(e.message)}};
-$('logout').onclick=async()=>{await db.auth.signOut();currentUser=null;show(false);status('Você saiu do painel.')};
-function reset(){$('productForm').reset();$('productId').value='';$('formTitle').textContent='Adicionar produto';$('saveBtn').textContent='Salvar produto'}$('clearBtn').onclick=reset;
-function slug(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9._-]/g,'-')}
-async function upload(files,id){let urls=[];for(const f of files){if(!f.type.startsWith('image/'))throw Error('Envie apenas imagens.');const path=id+'/'+crypto.randomUUID()+'-'+slug(f.name);const {error}=await db.storage.from('product-images').upload(path,f,{contentType:f.type});if(error)throw error;urls.push(db.storage.from('product-images').getPublicUrl(path).data.publicUrl)}return urls}
-$('productForm').onsubmit=async e=>{e.preventDefault();$('saveBtn').disabled=true;try{const id=$('productId').value||crypto.randomUUID(),min=Number($('precoMin').value),max=Number($('precoMax').value);if(min<0||max<min)throw Error('Confira os valores dos preços.');const payload={id,nome:$('nome').value.trim(),categoria:$('cat').value,descricao:$('desc').value.trim(),preco_min:min,preco_max:max,link_afiliado:$('link').value.trim(),ativo:$('ativo').value==='true',updated_at:new Date().toISOString()};const {error}=await db.from('products').upsert(payload);if(error)throw error;const files=[...$('images').files];if(files.length){const urls=await upload(files,id);const {data:old,error:readErr}=await db.from('product_images').select('ordem').eq('product_id',id).order('ordem',{ascending:false}).limit(1);if(readErr)throw readErr;let n=old?.length?old[0].ordem+1:0;const {error:imgErr}=await db.from('product_images').insert(urls.map(image_url=>({product_id:id,image_url,ordem:n++})));if(imgErr)throw imgErr;if(!payload.foto_capa)await db.from('products').update({foto_capa:urls[0]}).eq('id',id)}status('Produto salvo!');reset();await load()}catch(err){status('Erro: '+err.message)}finally{$('saveBtn').disabled=false}};
-async function load(){const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error)throw error;$('products').innerHTML='';if(!data.length){$('products').textContent='Nenhum produto cadastrado.';return}for(const p of data){const el=document.createElement('div');el.className='product';if(p.foto_capa){const im=document.createElement('img');im.src=p.foto_capa;el.append(im)}const g=document.createElement('div');g.className='grow';const b=document.createElement('b');b.textContent=p.nome;const m=document.createElement('div');m.className='muted';m.textContent=p.categoria+' · R$ '+Number(p.preco_min).toFixed(2)+' – R$ '+Number(p.preco_max).toFixed(2)+' · '+(p.ativo?'Ativo':'Inativo');g.append(b,m);el.append(g);const ed=document.createElement('button');ed.className='secondary';ed.textContent='Editar';ed.onclick=()=>edit(p.id);const del=document.createElement('button');del.className='danger';del.textContent='Excluir';del.onclick=()=>removeProduct(p.id);el.append(ed,del);$('products').append(el)}}
-async function loadStats(){
- const period=$('statsPeriod').value;
- $('clickRanking').textContent='Carregando estatísticas...';
- let query=db.from('product_clicks').select('product_id,clicked_at');
- if(period!=='all'){const days=Number(period);const since=new Date(Date.now()-days*24*60*60*1000).toISOString();query=query.gte('clicked_at',since)}
- const [{data:clicks,error:clickError},{data:productsData,error:productsError}]=await Promise.all([query,db.from('products').select('id,nome')]);
- if(clickError)throw clickError;if(productsError)throw productsError;
- const names=new Map((productsData||[]).map(p=>[p.id,p.nome]));
- const counts=new Map();for(const c of (clicks||[])){counts.set(c.product_id,(counts.get(c.product_id)||0)+1)}
- const ranking=[...counts.entries()].map(([id,count])=>({name:names.get(id)||'Produto removido',count})).sort((a,b)=>b.count-a.count);
- $('clickTotal').textContent=String((clicks||[]).length);
- $('topProduct').textContent=ranking.length?ranking[0].name:'—';
- $('productsClicked').textContent=String(ranking.length);
- $('clickRanking').innerHTML='';
- if(!ranking.length){$('clickRanking').textContent='Ainda não há cliques registrados neste período.';return}
- ranking.forEach((item,index)=>{const row=document.createElement('div');row.className='rank-row';const name=document.createElement('span');name.className='rank-name';name.textContent=(index+1)+'. '+item.name;const count=document.createElement('span');count.className='rank-count';count.textContent=item.count+' '+(item.count===1?'clique':'cliques');row.append(name,count);$('clickRanking').append(row)});
+const SUPABASE_URL = "https://pwrwichpjoqbijleprjw.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_34R2i1HzSC_R8pu8bbJvWA__tHFAF28";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const $=s=>document.querySelector(s);let products=[],activeProduct=null,activeIndex=0;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const categories=['Eletrônicos','Celulares e Acessórios','Informática','Suplementos','Beleza','Beleza e Cuidados Pessoais','Moda Feminina','Moda Masculina','Moda Infantil','Calçados','Bolsas e Mochilas','Acessórios e Bijuterias','Casa e Cozinha','Casa e Decoração','Cozinha','Saúde e Bem-estar','Brinquedos e Infantil','Pet Shop','Esporte e Lazer','Ferramentas','Automotivo','Ofertas Especiais'];
+function priceLabel(p){if(p.preco_min===undefined||p.preco_max===undefined||p.preco_min===null||p.preco_max===null)return '';const min=Number(p.preco_min),max=Number(p.preco_max);const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});return min===max?fmt(min):fmt(min)+' – '+fmt(max);}
+function normalizeSearch(value){return String(value??'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]+/g,' ').trim();}
+function render(){
+ const raw=$('#search').value,terms=normalizeSearch(raw).split(/\\s+/).filter(Boolean),cat=$('#filter').value;
+ const shown=products.filter(p=>{
+  if(cat&&p.cat!==cat)return false;
+  const searchable=normalizeSearch([p.nome,p.desc,p.cat].join(' '));
+  return !terms.length||terms.every(term=>searchable.includes(term));
+ });
+ $('#grid').innerHTML=shown.length?shown.map(p=>`<article class="card"><div class="cover" data-open="${esc(p.id)}"><img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy"><span class="count">${(p.fotos||[p.foto]).length} fotos · Ver galeria</span></div><div class="info"><span class="category">${esc(p.cat)}</span><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p><div class="price">${esc(priceLabel(p))}</div><a class="buy" href="${esc(p.link)}" target="_blank" rel="noopener sponsored">Comprar na Shopee →</a></div></article>`).join(''):'<p>Nenhum produto encontrado. Tente outro termo ou escolha outra categoria.</p>';
+ const active=Boolean(terms.length||cat);
+ $('#searchMeta').innerHTML=active?`Encontramos <strong>${shown.length}</strong> de ${products.length} produtos${cat?' nesta categoria':''}.`:`Exibindo <strong>${shown.length}</strong> produtos disponíveis.`;
+ $('#clearSearch').classList.toggle('visible',Boolean(raw));
 }
-$('refreshStats').onclick=()=>loadStats().catch(e=>{$('clickRanking').textContent='Erro ao carregar: '+e.message});
-$('statsPeriod').onchange=()=>loadStats().catch(e=>{$('clickRanking').textContent='Erro ao carregar: '+e.message});
-async function edit(id){const {data:p,error}=await db.from('products').select('*').eq('id',id).single();if(error){status(error.message);return}$('productId').value=p.id;$('nome').value=p.nome;$('cat').value=p.categoria;$('desc').value=p.descricao||'';$('precoMin').value=p.preco_min;$('precoMax').value=p.preco_max;$('link').value=p.link_afiliado;$('ativo').value=String(p.ativo);$('formTitle').textContent='Editar produto';$('saveBtn').textContent='Atualizar';window.scrollTo({top:0,behavior:'smooth'})}
-async function removeProduct(id){if(!confirm('Excluir este produto?'))return;const {error}=await db.from('products').delete().eq('id',id);if(error){status(error.message);return}status('Produto excluído.');await load();await loadStats()}
-
-/* ===== Cadastro Rápido ===== */
-(function(){
-const CATS=['Eletrônicos','Celulares e Acessórios','Informática','Suplementos','Beleza','Beleza e Cuidados Pessoais','Moda Feminina','Moda Masculina','Moda Infantil','Calçados','Bolsas e Mochilas','Acessórios e Bijuterias','Casa e Cozinha','Casa e Decoração','Cozinha','Saúde e Bem-estar','Brinquedos e Infantil','Pet Shop','Esporte e Lazer','Ferramentas','Automotivo','Ofertas Especiais'];
-const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const kw=(...a)=>a.map(x=>Array.isArray(x)?x:[x,1]);
-const KW={
-'Eletrônicos':kw('smartwatch','smart watch','relogio inteligente','fone','headset','bluetooth','tws','carregador','cabo usb','caixa de som','camera','power bank','powerbank','led','tomada inteligente','gamer','eletronico'),
-'Celulares e Acessórios':kw('celular','smartphone','capinha','pelicula','suporte para celular','carregador de celular','cabo tipo c','iphone','android'),
-'Informática':kw('notebook','mouse','teclado','monitor','webcam','impressora','ssd','memoria ram','pendrive','hub usb','computador'),
-'Suplementos':kw('creatina','creatine','whey','proteina','colageno','vitamina','pre-treino','pre treino','pretreino','bcaa','glutamina','omega','termogenico','suplemento','hipercalorico','magnesio','multivitaminico','cafeina','albumina','maca peruana'),
-'Beleza':kw('gloss','batom','maquiagem','base facial','rimel','mascara de cilios','sombra','paleta','skincare','hidratante','serum','perfume','esmalte','shampoo','condicionador','creme','pincel','blush','delineador','protetor solar','cabelo','unha','cilios','corretivo','po compacto','lip tint','cosmetico'),
-'Beleza e Cuidados Pessoais':kw('aparador feminino','depilador','escova secadora','modelador de cabelo','secador','chapinha','barbeador','cuidados pessoais'),
-'Moda Feminina':kw('vestido','blusa feminina','saia','cropped','conjunto feminino','sutia','lingerie','legging feminina','calca feminina','moda feminina','camiseta feminina','body feminino'),
-'Moda Masculina':kw('camisa masculina','camiseta masculina','bermuda masculina','calca masculina','cueca','conjunto masculino','moda masculina','polo masculina'),
-'Moda Infantil':kw('roupa infantil','vestido infantil','conjunto infantil','body bebe','macacao bebe','moda infantil'),
-'Calçados':kw('tenis','chinelo','sandalia','sapato','bota','rasteirinha','sapatilha','papete','pantufa','calcado'),
-'Bolsas e Mochilas':kw('bolsa','mochila','carteira','necessaire','bolsa transversal','bolsa feminina'),
-'Acessórios e Bijuterias':kw('pulseira','colar','brinco','anel','berloque','relogio feminino','oculos','bijuteria','acessorio'),
-'Casa e Cozinha':kw('cozinha','panela','frigideira','talher','copo','garrafa','pote','tapete','toalha','lencol','cortina','organizador','prateleira','luminaria','abajur','esponja','vassoura','rodo','dispenser','limpeza','banheiro','lixeira','cabide','tigela','faca','utensilio','almofada'),
-'Casa e Decoração':kw('decoracao','almofada','quadro','vaso','cortina','tapete','luminaria','abajur','prateleira','organizacao'),
-'Cozinha':kw('panela','frigideira','talher','copo','garrafa','pote','tigela','faca','utensilio','forma','air fryer'),
-'Saúde e Bem-estar':kw('saude','bem estar','massageador','termometro','oximetro','postura','almofada ortopedica'),
-'Brinquedos e Infantil':kw('brinquedo','boneca','carrinho','pelucia','lego','jogo infantil','educativo'),
-'Pet Shop':kw('pet','cachorro','gato','coleira','racao','comedouro','bebedouro','brinquedo pet'),
-'Esporte e Lazer':kw('esporte','academia','fitness','halter','elastico','bola','bicicleta','camping','pesca'),
-'Ferramentas':kw('ferramenta','furadeira','parafusadeira','chave','alicate','serra','broca'),
-'Automotivo':kw('carro','automotivo','moto','veicular','suporte veicular','aspirador automotivo')
-};
-function suggestCategory(name){
- const n=norm(name),sc=[];
- for(const [cat,list] of Object.entries(KW)){let s=0;for(const [k,w] of list){if(new RegExp('\\b'+k+'s?\\b').test(n))s+=w}sc.push([cat,s])}
- sc.sort((a,b)=>b[1]-a[1]);
- if(!sc[0][1])return {cat:''};
- if(sc[1][1]===sc[0][1])return {cat:'',tie:[sc[0][0],sc[1][0]]};
- return {cat:sc[0][0]};
-}
-const DESC={
-'Eletrônicos':'Tecnologia e praticidade para o seu dia a dia. Veja detalhes, opções e disponibilidade no anúncio da Shopee.',
-'Suplementos':'Para a sua rotina de treino. Confira composição, modo de uso, opções e disponibilidade no anúncio da Shopee.',
-'Beleza':'Uma opção para o seu cuidado pessoal e beleza. Confira cores, conteúdo e disponibilidade no anúncio da Shopee.',
-'Casa e Cozinha':'Praticidade e organização para a sua casa. Confira medidas, opções e disponibilidade no anúncio da Shopee.',
-'Celulares e Acessórios':'Acessórios e soluções para seu celular. Confira compatibilidade, opções e disponibilidade no anúncio da Shopee.',
-'Informática':'Itens para seu computador e rotina digital. Confira especificações e compatibilidade no anúncio da Shopee.',
-'Beleza e Cuidados Pessoais':'Cuidados pessoais para sua rotina. Confira detalhes, opções e disponibilidade no anúncio da Shopee.',
-'Moda Feminina':'Peças e novidades de moda feminina. Confira tamanhos, medidas, cores e disponibilidade no anúncio da Shopee.',
-'Moda Masculina':'Peças e novidades de moda masculina. Confira tamanhos, medidas, cores e disponibilidade no anúncio da Shopee.',
-'Moda Infantil':'Roupas e novidades para crianças. Confira tamanhos, medidas e disponibilidade no anúncio da Shopee.',
-'Calçados':'Calçados para diferentes estilos e ocasiões. Confira numeração, medidas e disponibilidade no anúncio da Shopee.',
-'Bolsas e Mochilas':'Bolsas e mochilas para sua rotina. Confira medidas, capacidade e disponibilidade no anúncio da Shopee.',
-'Acessórios e Bijuterias':'Acessórios para complementar seu estilo. Confira materiais, medidas e disponibilidade no anúncio da Shopee.',
-'Casa e Decoração':'Itens para deixar sua casa mais aconchegante. Confira medidas, opções e disponibilidade no anúncio da Shopee.',
-'Cozinha':'Utensílios e itens para facilitar sua rotina na cozinha. Confira detalhes e disponibilidade no anúncio da Shopee.',
-'Saúde e Bem-estar':'Produtos para sua rotina de bem-estar. Confira informações e disponibilidade no anúncio da Shopee.',
-'Brinquedos e Infantil':'Opções para brincar e aprender. Confira idade recomendada e detalhes no anúncio da Shopee.',
-'Pet Shop':'Produtos para o cuidado e conforto do seu pet. Confira tamanhos e disponibilidade no anúncio da Shopee.',
-'Esporte e Lazer':'Itens para atividades físicas e momentos de lazer. Confira detalhes e disponibilidade no anúncio da Shopee.',
-'Ferramentas':'Ferramentas e acessórios para seus projetos. Confira especificações e disponibilidade no anúncio da Shopee.',
-'Automotivo':'Acessórios e itens para seu veículo. Confira compatibilidade e disponibilidade no anúncio da Shopee.',
-'Ofertas Especiais':'Oferta selecionada na Shopee. Confira detalhes, opções e disponibilidade no anúncio.'
-};
-const makeDesc=cat=>DESC[cat]||'Confira detalhes, opções e disponibilidade no anúncio da Shopee.';
-
-const NUM='(\\d{1,3}(?:\\.\\d{3})+(?:,\\d{1,2})?|\\d+\\.\\d{2}(?!\\d)|\\d+(?:,\\d{1,2})?)';
-const toNum=s=>{s=String(s);if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(!/^\d+\.\d{2}$/.test(s))s=s.replace(/\./g,'');return Number(s)};
-const RANGE=new RegExp('R\\$\\s*'+NUM+'\\s*(?:-|–|—|até|ate|a)\\s*(?:R\\$\\s*)?'+NUM,'i');
-const SINGLE=new RegExp('R\\$\\s*'+NUM,'gi');
-const NOT_PRICE=/frete|cupom|desconto|\boff\b|economi|parcel|\b\d+\s*x\s*(?:de\s*)?R\$|cashback|moedas|voucher|reembolso|acima de|taxa/i;
-const LINK=/https?:\/\/(?:[\w-]+\.)*(?:shopee\.[a-z.]{2,}|shp\.ee|shope\.ee)\/[^\s<>"'`]*/gi;
-const LINK_NOSCHEME=/(?:^|\s)((?:[\w-]+\.)*(?:shopee\.[a-z.]{2,}|shp\.ee|shope\.ee)\/[^\s<>"'`]+)/i;
-const trimLink=u=>u.replace(/[.,;:!?)\]}]+$/,'');
-
-function parseShopee(raw){
- const text=String(raw||'').replace(/\r/g,'').replace(/\u00a0/g,' ');
- const out={nome:'',min:null,max:null,link:'',notes:[]};
- // link
- const found=[...new Set((text.match(LINK)||[]).map(trimLink))];
- if(found.length){out.link=found[0];if(found.length>1)out.notes.push('Encontrei mais de um link da Shopee. Usei o primeiro; confira.')}
- else{const m=text.match(LINK_NOSCHEME);if(m){out.link='https://'+trimLink(m[1]);out.notes.push('O link veio sem "https://". Eu acrescentei; confira.')}}
- // linhas
- const lines=text.split('\n').map(s=>s.trim()).filter(Boolean);
- // preço
- const priceLines=lines.filter(l=>/R\$/i.test(l)&&!NOT_PRICE.test(l));
- const joined=priceLines.join('\n');
- const hasDePor=/\bde\s+R\$\s*\d/i.test(joined)&&new RegExp('\\bpor\\s+R\\$\\s*'+NUM,'i').test(joined);
- let vals=[];
- if(hasDePor){const m=joined.match(new RegExp('\\bpor\\s+R\\$\\s*'+NUM,'i'));vals=[toNum(m[1])];out.notes.push('A mensagem tem "de ... por ...". Usei o preço depois de "por"; confira.')}
- else{for(const l of priceLines){const r=l.match(RANGE);if(r){vals.push(toNum(r[1]),toNum(r[2]))}else{for(const m of l.matchAll(SINGLE))vals.push(toNum(m[1]))}}}
- vals=[...new Set(vals.filter(v=>isFinite(v)&&v>0))].sort((a,b)=>a-b);
- if(vals.length){out.min=vals[0];out.max=vals[vals.length-1];if(vals.length>2)out.notes.push('Encontrei vários preços na mensagem. Usei o menor e o maior; confira.')}
- // nome
- const strip=s=>s.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').replace(/^[\s*_~"“”'‘’|•\-–—:;,.!?]+|[\s*_~"“”'‘’|•\-–—:;,.!?]+$/gu,'');
- const BOIL=/\b(shopee|app|aplicativo|clique|baixe|acesse|copie|compartilh\w*|confira|olha|veja|encontrei|achei)\b/i;
- const PRICE_ANY=new RegExp('(?:\\b(?:de|por|a partir de)\\s+)?R\\$\\s*'+NUM+'(?:\\s*(?:-|–|—|até|ate|a)\\s*(?:R\\$\\s*)?'+NUM+')?','gi');
- for(let l of lines){
-  l=l.replace(/https?:\/\/\S+/gi,' ').replace(/(?:^|\s)(?:[\w-]+\.)*(?:shopee\.[a-z.]{2,}|shp\.ee|shope\.ee)\/\S+/gi,' ');
-  l=l.replace(PRICE_ANY,' ');
-  l=l.replace(/^[^:]{0,70}\b(?:confira|olha|veja|encontrei|achei|compartilh\w*)\b[^:]*:\s*/i,'');
-  // Remove frases comuns do compartilhamento da Shopee sem remover o nome do produto.
-  l=l.replace(/^\s*(?:d[eê]\s+uma\s+olhada\s+em|olha\s+s[oó]|veja\s+s[oó]|confira)\s+/i,'');
-  l=l.replace(/\s*compre\s+na\s+shopee\s+agora!?\.?\s*$/i,'');
-  let m=l.match(/^\s*\[(.+)\]\s*$/);if(m)l=m[1];
-  l=strip(l).replace(/\s*[|\-–]\s*Shopee(?:\s+Brasil)?\s*$/i,'');
-  l=strip(l).replace(/\s{2,}/g,' ');
-  if((l.match(/\p{L}/gu)||[]).length<3)continue;
-  if(BOIL.test(l)&&l.length<90)continue;
-  out.nome=l.slice(0,140);break;
+function openGallery(id){activeProduct=products.find(p=>p.id===id);if(!activeProduct)return;activeIndex=0;$('#modalTitle').textContent=activeProduct.nome;$('#modalBuy').href=activeProduct.link;updateGallery();$('#modal').classList.add('open');document.body.style.overflow='hidden'}
+function updateGallery(){const imgs=activeProduct.fotos?.length?activeProduct.fotos:[activeProduct.foto];$('#large').src=imgs[activeIndex];$('#large').alt=activeProduct.nome;$('#position').textContent=`${activeIndex+1} / ${imgs.length}`;$('#thumbs').innerHTML=imgs.map((src,i)=>`<button class="${i===activeIndex?'active':''}" data-thumb="${i}" aria-label="Foto ${i+1}"><img src="${src}" alt=""></button>`).join('');$('#prev').disabled=imgs.length<2;$('#next').disabled=imgs.length<2}
+function closeGallery(){$('#modal').classList.remove('open');document.body.style.overflow=''}
+async function init(){try{
+ const r=await fetch('products.json',{cache:'no-store'});
+ if(!r.ok)throw Error('Não foi possível carregar products.json');
+ const legacy=await r.json();
+ if(!Array.isArray(legacy))throw Error('Formato inválido em products.json');
+ const {data:live,error:liveError}=await supabaseClient.from('products').select('id,nome,categoria,descricao,preco_min,preco_max,link_afiliado,foto_capa,ativo').eq('ativo',true).order('ordem',{ascending:true});
+ if(liveError)throw liveError;
+ let dynamic=[];
+ if(live && live.length){
+  const ids=live.map(p=>p.id);
+  const {data:images,error:imageError}=await supabaseClient.from('product_images').select('product_id,image_url,ordem').in('product_id',ids).order('ordem',{ascending:true});
+  if(imageError)throw imageError;
+  dynamic=live.map(p=>{const gallery=(images||[]).filter(i=>i.product_id===p.id).map(i=>i.image_url);return {id:p.id,nome:p.nome,cat:p.categoria,desc:p.descricao||'',link:p.link_afiliado,foto:p.foto_capa||gallery[0]||'',fotos:gallery.length?gallery:(p.foto_capa?[p.foto_capa]:[]),preco_min:p.preco_min,preco_max:p.preco_max};});
  }
- return out;
-}
-
-// ---------- tela ----------
-let qFiles=[],descTouched=false,qState={id:null,urls:null,sig:'',imgDone:false,capaDone:false};
-const F=['qNome','qCat','qDesc','qMin','qMax','qLink'];
-function setQ(msg,kind){const el=$('qStatus');el.textContent=msg||'';el.className='qstatus '+(kind||'');el.style.display=msg?'block':'none'}
-const miss=(id,on)=>$(id).classList.toggle('qmiss',!!on);
-F.forEach(id=>$(id).addEventListener('input',()=>miss(id,false)));
-$('qCat').addEventListener('change',()=>{miss('qCat',false);if(!descTouched)$('qDesc').value=makeDesc($('qCat').value)});
-$('qDesc').addEventListener('input',()=>{descTouched=true});
-const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-
-function renderThumbs(){
- const box=$('qThumbs');box.querySelectorAll('img').forEach(i=>URL.revokeObjectURL(i.src));box.innerHTML='';
- qFiles.forEach((f,i)=>{const d=document.createElement('div');d.className='qthumb';const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='';const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Remover foto');x.onclick=()=>{qFiles.splice(i,1);renderThumbs()};d.append(im,x);if(i===0){const c=document.createElement('em');c.textContent='CAPA';d.append(c)}box.append(d)});
-}
-$('qImages').addEventListener('change',e=>{const add=[...e.target.files].filter(f=>f.type.startsWith('image/'));qFiles.push(...add);e.target.value='';miss('qImages',false);renderThumbs()});
-
-function fullReset(){
- $('qText').value='';F.forEach(id=>{$(id).value='';miss(id,false)});qFiles=[];renderThumbs();descTouched=false;
- qState={id:null,urls:null,sig:'',imgDone:false,capaDone:false};$('qPreview').classList.add('hidden');$('qChecks').innerHTML='';
-}
-$('qClear').onclick=()=>{fullReset();setQ('')};
-
-$('qIdentify').onclick=()=>{
- const t=$('qText').value;
- if(!t.trim()){setQ('Cole primeiro a mensagem da Shopee no campo acima.','err');return}
- const r=parseShopee(t),sg=r.nome?suggestCategory(r.nome):{cat:''};
- qState={id:null,urls:null,sig:'',imgDone:false,capaDone:false};descTouched=false;qFiles=[];renderThumbs();
- $('qNome').value=r.nome;$('qLink').value=r.link;
- $('qMin').value=r.min!=null?r.min.toFixed(2):'';$('qMax').value=r.max!=null?r.max.toFixed(2):'';
- $('qCat').value=sg.cat;$('qDesc').value=makeDesc(sg.cat);
- miss('qNome',!r.nome);miss('qLink',!r.link);miss('qMin',r.min==null);miss('qMax',r.max==null);miss('qCat',!sg.cat);
- const ck=[];const add=(ok,s)=>ck.push([ok,s]);
- add(!!r.nome,r.nome?'Nome identificado.':'Não consegui identificar o nome. Preencha à mão.');
- if(r.min==null)add(false,'Não consegui identificar o preço. Preencha à mão.');
- else add(true,r.min===r.max?'Preço único identificado: '+fmt(r.min)+'.':'Faixa de preços identificada: '+fmt(r.min)+' a '+fmt(r.max)+'.');
- add(!!r.link,r.link?'Link da Shopee identificado.':'Não encontrei o link da Shopee. Cole o link no campo do link.');
- if(sg.cat)add(true,'Categoria sugerida: '+sg.cat+'. Confira se está certa.');
- else add(false,sg.tie?'Não consegui decidir entre '+sg.tie.join(' e ')+'. Escolha a categoria.':'Não consegui sugerir a categoria. Escolha uma.');
- add(true,'Descrição criada a partir da categoria, sem informações novas sobre o produto. Edite se quiser.');
- r.notes.forEach(n=>add(false,n));
- const ul=$('qChecks');ul.innerHTML='';ck.forEach(([ok,s])=>{const li=document.createElement('li');li.className=ok?'ok':'warn';li.textContent=(ok?'✔ ':'⚠ ')+s;ul.append(li)});
- $('qPreview').classList.remove('hidden');
- const pend=ck.filter(c=>!c[0]).length;
- setQ(pend?'Confira os campos destacados em laranja antes de publicar.':'Tudo identificado. Confira os dados, escolha as fotos e publique.',pend?'':'ok');
- $('qPreview').scrollIntoView({behavior:'smooth',block:'start'});
-};
-
-function readForm(){
- const v={nome:$('qNome').value.trim(),cat:$('qCat').value,desc:$('qDesc').value.trim(),link:$('qLink').value.trim(),min:$('qMin').value===''?NaN:Number($('qMin').value),max:$('qMax').value===''?NaN:Number($('qMax').value)};
- const bad=[];
- if(!v.nome){bad.push('o nome');miss('qNome',true)}
- if(!CATS.includes(v.cat)){bad.push('a categoria');miss('qCat',true)}
- if(!isFinite(v.min)||v.min<0){bad.push('o preço mínimo');miss('qMin',true)}
- if(!isFinite(v.max)||v.max<0){bad.push('o preço máximo');miss('qMax',true)}
- if(isFinite(v.min)&&isFinite(v.max)&&v.max<v.min){bad.push('os preços (o máximo não pode ser menor que o mínimo)');miss('qMin',true);miss('qMax',true)}
- if(!/^https?:\/\/\S+$/i.test(v.link)){bad.push('o link da Shopee');miss('qLink',true)}
- if(!qFiles.length){bad.push('pelo menos uma foto');miss('qImages',true)}
- return {v,bad};
-}
-
-$('qPublish').onclick=async()=>{
- const {v,bad}=readForm();
- if(bad.length){setQ('Antes de publicar, confira: '+bad.join(', ')+'.','err');return}
- const btn=$('qPublish');btn.disabled=true;
- try{
-  const first=!qState.id;
-  if(first){
-   setQ('Verificando se o produto já existe...');
-   try{const {data:dup}=await db.from('products').select('id,nome').eq('link_afiliado',v.link).limit(1);
-    if(dup&&dup.length&&!confirm('Já existe um produto com este mesmo link: "'+dup[0].nome+'". Cadastrar mesmo assim?')){setQ('Cadastro cancelado.');btn.disabled=false;return}}catch(e){}
-   qState.id=crypto.randomUUID();
-  }
-  const id=qState.id;
-  // 1) produto criado oculto: só aparece na loja no final
-  setQ('1/4 · Salvando os dados do produto...');
-  let r=await db.from('products').upsert({id,nome:v.nome,categoria:v.cat,descricao:v.desc,preco_min:v.min,preco_max:v.max,link_afiliado:v.link,ativo:false,updated_at:new Date().toISOString()});
-  if(r.error)throw r.error;
-  // 2) fotos
-  const sig=qFiles.map(f=>f.name+':'+f.size).join('|');
-  if(!qState.imgDone&&(!qState.urls||qState.sig!==sig)){setQ('2/4 · Enviando '+qFiles.length+' foto(s)...');qState.urls=await upload(qFiles,id);qState.sig=sig}
-  const urls=qState.urls;
-  if(!qState.imgDone){setQ('3/4 · Registrando as fotos na galeria...');r=await db.from('product_images').insert(urls.map((image_url,i)=>({product_id:id,image_url,ordem:i})));if(r.error)throw r.error;qState.imgDone=true}
-  if(!qState.capaDone){r=await db.from('products').update({foto_capa:urls[0]}).eq('id',id);if(r.error)throw r.error;qState.capaDone=true}
-  // 3) publicar
-  setQ('4/4 · Publicando na loja...');
-  r=await db.from('products').update({ativo:true,updated_at:new Date().toISOString()}).eq('id',id);
-  if(r.error)throw r.error;
-  const nome=v.nome;fullReset();
-  setQ('✔ Produto "'+nome+'" publicado! Ele já aparece na loja (atualize a página da loja para ver).','ok');
-  await load();try{await loadStats()}catch(e){}
- }catch(err){
-  setQ('Não foi possível concluir: '+(err&&err.message?err.message:err)+'\nO produto ainda NÃO aparece na loja. Clique em "Publicar na loja" para tentar de novo.','err');
- }finally{btn.disabled=false}
-};
-})();
-
-boot().catch(e=>status('Erro de conexão/permissão: '+e.message));
+ // Junta o catálogo antigo ao Supabase sem repetir os três produtos migrados.
+ // Primeiro identifica os produtos dinâmicos por nome E categoria; depois remove
+ // os IDs legados conhecidos, mesmo que o nome novo tenha sido escrito diferente.
+ const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+ const classify=(name,cat)=>{
+   const n=norm(name), c=norm(cat);
+   if((n.includes('smartwatch')||n.includes('s11')) && (c.includes('eletron')||!c)) return 'smartwatch-s11';
+   if((n.includes('creatina')||n.includes('creatine')||n.includes('darklab')) && (c.includes('suplement')||!c)) return 'creatina-darklab';
+   if((n.includes('gloss')||n.includes('franbo')||n.includes('franciny')) && (c.includes('beleza')||!c)) return 'gloss-franboesa';
+   if(n.includes('organizador') && (n.includes('cosmet')||n.includes('maquiagem'))) return 'organizador-cosmeticos';
+   return null;
+ };
+ const legacyIds=new Set(['smartwatch-s11','dark-lab-creatine','gloss-framboesa']);
+ const liveGroups=new Set(dynamic.map(p=>classify(p.nome,p.cat)).filter(Boolean));
+ const merged=new Map();
+ for(const item of legacy){
+   const group=classify(item.nome,item.cat);
+   if((group && liveGroups.has(group)) || (legacyIds.has(item.id) && liveGroups.has(({ 'smartwatch-s11':'smartwatch-s11','dark-lab-creatine':'creatina-darklab','gloss-framboesa':'gloss-franboesa' })[item.id]))) continue;
+   merged.set(group||norm(item.nome),item);
+ }
+ for(const item of dynamic){
+   const group=classify(item.nome,item.cat);
+   merged.set(group||norm(item.nome)+'-'+String(item.id),item);
+ }
+ products=[...merged.values()];
+ }catch(e){$('#grid').innerHTML='<p>Não foi possível carregar os produtos. Atualize a página ou tente novamente mais tarde.</p>';return}$('#filter').innerHTML='<option value="">Todas as categorias</option>'+categories.map(c=>`<option>${c}</option>`).join('');$('#cats').innerHTML=categories.map(c=>`<button class="cat" data-cat="${c}">${c}</button>`).join('');render();}
+$('#grid').addEventListener('click',e=>{const el=e.target.closest('[data-open]');if(el)openGallery(el.dataset.open)});$('#search').addEventListener('input',render);$('#clearSearch').addEventListener('click',()=>{$('#search').value='';render();$('#search').focus()});$('#filter').addEventListener('change',render);$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;$('#filter').value=b.dataset.cat;render();$('#produtos').scrollIntoView()});$('#close').onclick=closeGallery;$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))closeGallery()});$('#prev').onclick=()=>{const n=activeProduct.fotos.length;activeIndex=(activeIndex-1+n)%n;updateGallery()};$('#next').onclick=()=>{const n=activeProduct.fotos.length;activeIndex=(activeIndex+1)%n;updateGallery()};$('#thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-thumb]');if(b){activeIndex=Number(b.dataset.thumb);updateGallery()}});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGallery();if(!activeProduct)return;if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()});$('#year').textContent=new Date().getFullYear();init();
 </script></body></html>
