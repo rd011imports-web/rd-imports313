@@ -35,7 +35,7 @@ label{font-weight:700;font-size:13px}button{border:0;border-radius:8px;backgroun
 <h3 class="qstep"><b>2</b>Confira os dados</h3>
 <ul id="qChecks"></ul>
 <label for="qNome">Nome do produto</label><input id="qNome" maxlength="140">
-<div class="row"><div><label for="qCat">Categoria</label><select id="qCat"><option value="">— Escolha a categoria —</option><option>Eletrônicos</option><option>Suplementos</option><option>Beleza</option><option>Casa e Cozinha</option><option>Ofertas Especiais</option></select></div><div></div></div>
+<div class="row"><div><label for="qCat">Categoria</label><select id="qCat"><option value="">— Escolha a categoria —</option><option>Eletrônicos</option><option>Celulares e Acessórios</option><option>Informática</option><option>Suplementos</option><option>Beleza</option><option>Beleza e Cuidados Pessoais</option><option>Moda Feminina</option><option>Moda Masculina</option><option>Moda Infantil</option><option>Calçados</option><option>Bolsas e Mochilas</option><option>Acessórios e Bijuterias</option><option>Casa e Cozinha</option><option>Casa e Decoração</option><option>Cozinha</option><option>Saúde e Bem-estar</option><option>Brinquedos e Infantil</option><option>Pet Shop</option><option>Esporte e Lazer</option><option>Ferramentas</option><option>Automotivo</option><option>Ofertas Especiais</option></select></div><div></div></div>
 <label for="qDesc">Descrição (você pode editar)</label><textarea id="qDesc"></textarea>
 <div class="row"><div><label for="qMin">Preço mínimo (R$)</label><input id="qMin" type="number" min="0" step="0.01"></div><div><label for="qMax">Preço máximo (R$)</label><input id="qMax" type="number" min="0" step="0.01"></div></div>
 <p class="muted" style="margin-top:-6px">Produto com um preço só: deixe o mínimo e o máximo iguais.</p>
@@ -103,14 +103,31 @@ async function removeProduct(id){if(!confirm('Excluir este produto?'))return;con
 
 /* ===== Cadastro Rápido ===== */
 (function(){
-const CATS=['Eletrônicos','Suplementos','Beleza','Casa e Cozinha','Ofertas Especiais'];
+const CATS=['Eletrônicos','Celulares e Acessórios','Informática','Suplementos','Beleza','Beleza e Cuidados Pessoais','Moda Feminina','Moda Masculina','Moda Infantil','Calçados','Bolsas e Mochilas','Acessórios e Bijuterias','Casa e Cozinha','Casa e Decoração','Cozinha','Saúde e Bem-estar','Brinquedos e Infantil','Pet Shop','Esporte e Lazer','Ferramentas','Automotivo','Ofertas Especiais'];
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const kw=(...a)=>a.map(x=>Array.isArray(x)?x:[x,1]);
 const KW={
-'Eletrônicos':kw('smartwatch','smart watch','relogio inteligente','fone','headset','bluetooth','tws','carregador','cabo usb','usb','celular','smartphone','tablet','notebook','mouse','teclado','caixa de som','camera','power bank','powerbank','led','tomada inteligente','gamer','eletronico'),
+'Eletrônicos':kw('smartwatch','smart watch','relogio inteligente','fone','headset','bluetooth','tws','carregador','cabo usb','caixa de som','camera','power bank','powerbank','led','tomada inteligente','gamer','eletronico'),
+'Celulares e Acessórios':kw('celular','smartphone','capinha','pelicula','suporte para celular','carregador de celular','cabo tipo c','iphone','android'),
+'Informática':kw('notebook','mouse','teclado','monitor','webcam','impressora','ssd','memoria ram','pendrive','hub usb','computador'),
 'Suplementos':kw('creatina','creatine','whey','proteina','colageno','vitamina','pre-treino','pre treino','pretreino','bcaa','glutamina','omega','termogenico','suplemento','hipercalorico','magnesio','multivitaminico','cafeina','albumina','maca peruana'),
-'Beleza':kw('gloss','batom',['maquiagem',2],'base facial','rimel','mascara de cilios','sombra','paleta','skincare','hidratante','serum','perfume','esmalte','shampoo','condicionador','creme','pincel','blush','delineador','protetor solar','cabelo','unha','cilios','corretivo','po compacto','lip tint','cosmetico'),
-'Casa e Cozinha':kw('cozinha','panela','frigideira','talher','copo','garrafa','pote','tapete','toalha','lencol','cortina','organizador','prateleira','luminaria','abajur','esponja','vassoura','rodo','dispenser','limpeza','banheiro','lixeira','cabide','tigela','faca','utensilio','decoracao','almofada')
+'Beleza':kw('gloss','batom','maquiagem','base facial','rimel','mascara de cilios','sombra','paleta','skincare','hidratante','serum','perfume','esmalte','shampoo','condicionador','creme','pincel','blush','delineador','protetor solar','cabelo','unha','cilios','corretivo','po compacto','lip tint','cosmetico'),
+'Beleza e Cuidados Pessoais':kw('aparador feminino','depilador','escova secadora','modelador de cabelo','secador','chapinha','barbeador','cuidados pessoais'),
+'Moda Feminina':kw('vestido','blusa feminina','saia','cropped','conjunto feminino','sutia','lingerie','legging feminina','calca feminina','moda feminina','camiseta feminina','body feminino'),
+'Moda Masculina':kw('camisa masculina','camiseta masculina','bermuda masculina','calca masculina','cueca','conjunto masculino','moda masculina','polo masculina'),
+'Moda Infantil':kw('roupa infantil','vestido infantil','conjunto infantil','body bebe','macacao bebe','moda infantil'),
+'Calçados':kw('tenis','chinelo','sandalia','sapato','bota','rasteirinha','sapatilha','papete','pantufa','calcado'),
+'Bolsas e Mochilas':kw('bolsa','mochila','carteira','necessaire','bolsa transversal','bolsa feminina'),
+'Acessórios e Bijuterias':kw('pulseira','colar','brinco','anel','berloque','relogio feminino','oculos','bijuteria','acessorio'),
+'Casa e Cozinha':kw('cozinha','panela','frigideira','talher','copo','garrafa','pote','tapete','toalha','lencol','cortina','organizador','prateleira','luminaria','abajur','esponja','vassoura','rodo','dispenser','limpeza','banheiro','lixeira','cabide','tigela','faca','utensilio','almofada'),
+'Casa e Decoração':kw('decoracao','almofada','quadro','vaso','cortina','tapete','luminaria','abajur','prateleira','organizacao'),
+'Cozinha':kw('panela','frigideira','talher','copo','garrafa','pote','tigela','faca','utensilio','forma','air fryer'),
+'Saúde e Bem-estar':kw('saude','bem estar','massageador','termometro','oximetro','postura','almofada ortopedica'),
+'Brinquedos e Infantil':kw('brinquedo','boneca','carrinho','pelucia','lego','jogo infantil','educativo'),
+'Pet Shop':kw('pet','cachorro','gato','coleira','racao','comedouro','bebedouro','brinquedo pet'),
+'Esporte e Lazer':kw('esporte','academia','fitness','halter','elastico','bola','bicicleta','camping','pesca'),
+'Ferramentas':kw('ferramenta','furadeira','parafusadeira','chave','alicate','serra','broca'),
+'Automotivo':kw('carro','automotivo','moto','veicular','suporte veicular','aspirador automotivo')
 };
 function suggestCategory(name){
  const n=norm(name),sc=[];
@@ -125,6 +142,23 @@ const DESC={
 'Suplementos':'Para a sua rotina de treino. Confira composição, modo de uso, opções e disponibilidade no anúncio da Shopee.',
 'Beleza':'Uma opção para o seu cuidado pessoal e beleza. Confira cores, conteúdo e disponibilidade no anúncio da Shopee.',
 'Casa e Cozinha':'Praticidade e organização para a sua casa. Confira medidas, opções e disponibilidade no anúncio da Shopee.',
+'Celulares e Acessórios':'Acessórios e soluções para seu celular. Confira compatibilidade, opções e disponibilidade no anúncio da Shopee.',
+'Informática':'Itens para seu computador e rotina digital. Confira especificações e compatibilidade no anúncio da Shopee.',
+'Beleza e Cuidados Pessoais':'Cuidados pessoais para sua rotina. Confira detalhes, opções e disponibilidade no anúncio da Shopee.',
+'Moda Feminina':'Peças e novidades de moda feminina. Confira tamanhos, medidas, cores e disponibilidade no anúncio da Shopee.',
+'Moda Masculina':'Peças e novidades de moda masculina. Confira tamanhos, medidas, cores e disponibilidade no anúncio da Shopee.',
+'Moda Infantil':'Roupas e novidades para crianças. Confira tamanhos, medidas e disponibilidade no anúncio da Shopee.',
+'Calçados':'Calçados para diferentes estilos e ocasiões. Confira numeração, medidas e disponibilidade no anúncio da Shopee.',
+'Bolsas e Mochilas':'Bolsas e mochilas para sua rotina. Confira medidas, capacidade e disponibilidade no anúncio da Shopee.',
+'Acessórios e Bijuterias':'Acessórios para complementar seu estilo. Confira materiais, medidas e disponibilidade no anúncio da Shopee.',
+'Casa e Decoração':'Itens para deixar sua casa mais aconchegante. Confira medidas, opções e disponibilidade no anúncio da Shopee.',
+'Cozinha':'Utensílios e itens para facilitar sua rotina na cozinha. Confira detalhes e disponibilidade no anúncio da Shopee.',
+'Saúde e Bem-estar':'Produtos para sua rotina de bem-estar. Confira informações e disponibilidade no anúncio da Shopee.',
+'Brinquedos e Infantil':'Opções para brincar e aprender. Confira idade recomendada e detalhes no anúncio da Shopee.',
+'Pet Shop':'Produtos para o cuidado e conforto do seu pet. Confira tamanhos e disponibilidade no anúncio da Shopee.',
+'Esporte e Lazer':'Itens para atividades físicas e momentos de lazer. Confira detalhes e disponibilidade no anúncio da Shopee.',
+'Ferramentas':'Ferramentas e acessórios para seus projetos. Confira especificações e disponibilidade no anúncio da Shopee.',
+'Automotivo':'Acessórios e itens para seu veículo. Confira compatibilidade e disponibilidade no anúncio da Shopee.',
 'Ofertas Especiais':'Oferta selecionada na Shopee. Confira detalhes, opções e disponibilidade no anúncio.'
 };
 const makeDesc=cat=>DESC[cat]||'Confira detalhes, opções e disponibilidade no anúncio da Shopee.';
