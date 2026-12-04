@@ -19,15 +19,39 @@
 <section class="section wrap" id="sobre"><h2>Sobre a <span>RD IMPORTS313</span></h2><p style="color:#bbb">Uma vitrine de achadinhos e ofertas. Ao clicar em comprar, você será direcionado à Shopee pelo nosso link de afiliado.</p></section></main>
 <footer>© <span id="year"></span> RD IMPORTS313 · Participante do programa de afiliados Shopee.</footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Fotos do produto"><div class="dialog"><button class="close" id="close" aria-label="Fechar">×</button><h3 id="modalTitle"></h3><div class="viewer"><img id="large" alt=""></div><div class="gallery-controls"><button id="prev">← Anterior</button><span id="position"></span><button id="next">Próxima →</button></div><div class="thumbs" id="thumbs"></div><a class="buy" id="modalBuy" target="_blank" rel="noopener sponsored">Ver na Shopee →</a></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL = "https://pwrwichpjoqbijleprjw.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_34R2i1HzSC_R8pu8bbJvWA__tHFAF28";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $=s=>document.querySelector(s);let products=[],activeProduct=null,activeIndex=0;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const categories=['Eletrônicos','Suplementos','Beleza','Casa e Cozinha','Ofertas Especiais'];
-function priceLabel(p){const n=String(p.nome||'').toLowerCase();if(n.includes('smartwatch')||n.includes('s11'))return 'R$ 52,98 – R$ 119,99';if(n.includes('creatine')||n.includes('creatina')||n.includes('dark lab'))return 'R$ 29,90 – R$ 78,90';if(n.includes('fran')||n.includes('gloss'))return 'R$ 14,00 – R$ 27,95';return p.preco||'';}
-function render(){const q=$('#search').value.trim().toLowerCase(),cat=$('#filter').value;const shown=products.filter(p=>(!cat||p.cat===cat)&&(!q||(p.nome+' '+p.desc).toLowerCase().includes(q)));$('#grid').innerHTML=shown.length?shown.map(p=>`<article class="card"><div class="cover" data-open="${esc(p.id)}"><img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy"><span class="count">${(p.fotos||[p.foto]).length} fotos · Ver galeria</span></div><div class="info"><span class="category">${esc(p.cat)}</span><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p>${priceLabel(p)?`<div class="price">${esc(priceLabel(p))}</div>`:''}<a class="buy" href="${esc(p.link)}" target="_blank" rel="noopener sponsored">Comprar na Shopee →</a></div></article>`).join(''):'<p>Nenhum produto encontrado.</p>'; }
+function priceLabel(p){if(p.preco_min!==undefined&&p.preco_max!==undefined)return Number(p.preco_min).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+' – '+Number(p.preco_max).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});return '';}
+function render(){const q=$('#search').value.trim().toLowerCase(),cat=$('#filter').value;const shown=products.filter(p=>(!cat||p.cat===cat)&&(!q||(p.nome+' '+p.desc).toLowerCase().includes(q)));$('#grid').innerHTML=shown.length?shown.map(p=>`<article class="card"><div class="cover" data-open="${esc(p.id)}"><img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy"><span class="count">${(p.fotos||[p.foto]).length} fotos · Ver galeria</span></div><div class="info"><span class="category">${esc(p.cat)}</span><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p><div class="price">${esc(priceLabel(p))}</div><a class="buy" href="${esc(p.link)}" target="_blank" rel="noopener sponsored">Comprar na Shopee →</a></div></article>`).join(''):'<p>Nenhum produto encontrado.</p>';}
 function openGallery(id){activeProduct=products.find(p=>p.id===id);if(!activeProduct)return;activeIndex=0;$('#modalTitle').textContent=activeProduct.nome;$('#modalBuy').href=activeProduct.link;updateGallery();$('#modal').classList.add('open');document.body.style.overflow='hidden'}
 function updateGallery(){const imgs=activeProduct.fotos?.length?activeProduct.fotos:[activeProduct.foto];$('#large').src=imgs[activeIndex];$('#large').alt=activeProduct.nome;$('#position').textContent=`${activeIndex+1} / ${imgs.length}`;$('#thumbs').innerHTML=imgs.map((src,i)=>`<button class="${i===activeIndex?'active':''}" data-thumb="${i}" aria-label="Foto ${i+1}"><img src="${src}" alt=""></button>`).join('');$('#prev').disabled=imgs.length<2;$('#next').disabled=imgs.length<2}
 function closeGallery(){$('#modal').classList.remove('open');document.body.style.overflow=''}
-async function init(){try{const r=await fetch('products.json',{cache:'no-store'});if(!r.ok)throw Error('Não foi possível carregar products.json');products=await r.json();if(!Array.isArray(products))throw Error('Formato inválido');}catch(e){$('#grid').innerHTML='<p>Não foi possível carregar os produtos. Atualize a página ou tente novamente mais tarde.</p>';return}$('#filter').innerHTML='<option value="">Todas as categorias</option>'+categories.map(c=>`<option>${c}</option>`).join('');$('#cats').innerHTML=categories.map(c=>`<button class="cat" data-cat="${c}">${c}</button>`).join('');render();}
+async function init(){try{
+ const r=await fetch('products.json',{cache:'no-store'});
+ if(!r.ok)throw Error('Não foi possível carregar products.json');
+ const legacy=await r.json();
+ if(!Array.isArray(legacy))throw Error('Formato inválido em products.json');
+ const {data:live,error:liveError}=await supabaseClient.from('products').select('id,nome,categoria,descricao,preco_min,preco_max,link_afiliado,foto_capa,ativo').eq('ativo',true).order('ordem',{ascending:true});
+ if(liveError)throw liveError;
+ let dynamic=[];
+ if(live && live.length){
+  const ids=live.map(p=>p.id);
+  const {data:images,error:imageError}=await supabaseClient.from('product_images').select('product_id,image_url,ordem').in('product_id',ids).order('ordem',{ascending:true});
+  if(imageError)throw imageError;
+  dynamic=live.map(p=>{const gallery=(images||[]).filter(i=>i.product_id===p.id).map(i=>i.image_url);return {id:p.id,nome:p.nome,cat:p.categoria,desc:p.descricao||'',link:p.link_afiliado,foto:p.foto_capa||gallery[0]||'',fotos:gallery.length?gallery:(p.foto_capa?[p.foto_capa]:[]),preco_min:p.preco_min,preco_max:p.preco_max};});
+ }
+ // Mantém os produtos antigos até que sejam cadastrados no painel.
+ // Quando um produto do banco tiver o mesmo nome, ele substitui o item antigo.
+ const keyName=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+ const merged=new Map(legacy.map(item=>[keyName(item.nome),item]));
+ dynamic.forEach(item=>merged.set(keyName(item.nome),item));
+ products=[...merged.values()];
+ }catch(e){$('#grid').innerHTML='<p>Não foi possível carregar os produtos. Atualize a página ou tente novamente mais tarde.</p>';return}$('#filter').innerHTML='<option value="">Todas as categorias</option>'+categories.map(c=>`<option>${c}</option>`).join('');$('#cats').innerHTML=categories.map(c=>`<button class="cat" data-cat="${c}">${c}</button>`).join('');render();}
 $('#grid').addEventListener('click',e=>{const el=e.target.closest('[data-open]');if(el)openGallery(el.dataset.open)});$('#search').addEventListener('input',render);$('#filter').addEventListener('change',render);$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;$('#filter').value=b.dataset.cat;render();$('#produtos').scrollIntoView()});$('#close').onclick=closeGallery;$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))closeGallery()});$('#prev').onclick=()=>{const n=activeProduct.fotos.length;activeIndex=(activeIndex-1+n)%n;updateGallery()};$('#next').onclick=()=>{const n=activeProduct.fotos.length;activeIndex=(activeIndex+1)%n;updateGallery()};$('#thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-thumb]');if(b){activeIndex=Number(b.dataset.thumb);updateGallery()}});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGallery();if(!activeProduct)return;if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()});$('#year').textContent=new Date().getFullYear();init();
 </script></body></html>
