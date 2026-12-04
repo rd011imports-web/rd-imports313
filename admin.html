@@ -11,6 +11,12 @@ label{font-weight:700;font-size:13px}button{border:0;border-radius:8px;backgroun
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.product{display:flex;align-items:center;gap:12px;border-top:1px solid #333;padding:12px 0}
 .product img{width:65px;height:65px;object-fit:contain;background:#eee;border-radius:8px}.grow{flex:1}.muted{color:var(--muted);font-size:13px}.hidden{display:none}#status{white-space:pre-wrap;color:#ffd0a8;margin:10px 0}
 .stats-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.stats-head select{width:auto;min-width:170px;margin:0}.stats-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.stat{background:#0d0d0d;border:1px solid #333;border-radius:10px;padding:16px}.stat small{display:block;color:var(--muted);margin-bottom:7px}.stat strong{font-size:1.7rem;color:var(--orange)}.rank-row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #333;padding:12px 2px}.rank-row:first-child{border-top:0}.rank-name{font-weight:700}.rank-count{color:var(--orange);font-weight:800;white-space:nowrap}.stats-note{color:var(--muted);font-size:12px;margin-top:12px}
+
+.quick h3.qstep{display:flex;align-items:center;gap:10px;margin:22px 0 6px;font-size:1.05rem}.quick h3.qstep b{background:var(--orange);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;flex:none}
+.quick #qText{min-height:170px}.qstatus{display:none;border-radius:8px;padding:11px 13px;margin:10px 0;background:#1b1204;border:1px solid #5a3200;color:#ffd0a8;white-space:pre-wrap}.qstatus.ok{background:#0e1f10;border-color:#2e6b36;color:#bff0c6}.qstatus.err{background:#2a0e0e;border-color:#7a2b2b;color:#ffc4c4}
+#qChecks{list-style:none;margin:8px 0 14px;padding:0}#qChecks li{padding:5px 0;font-size:14px}#qChecks li.ok{color:#bff0c6}#qChecks li.warn{color:#ffd0a8}
+.qmiss{border-color:var(--orange)!important;box-shadow:0 0 0 2px rgba(255,106,0,.35)}
+.qthumbs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.qthumb{position:relative;width:84px;height:84px;border-radius:8px;overflow:hidden;background:#eee;border:1px solid #444}.qthumb img{width:100%;height:100%;object-fit:cover}.qthumb button{position:absolute;top:2px;right:2px;padding:0;width:22px;height:22px;border-radius:50%;background:#000a;font-size:14px;line-height:1}.qthumb em{position:absolute;left:0;bottom:0;right:0;background:var(--orange);font-size:11px;font-style:normal;text-align:center;font-weight:700}
 @media(max-width:650px){.row{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.stats-cards{grid-template-columns:1fr}}
 </style></head><body><main class="wrap">
 <header><h1>RD IMPORTS<span>313</span> · Painel</h1><button id="logout" class="secondary hidden">Sair</button></header>
@@ -18,6 +24,29 @@ label{font-weight:700;font-size:13px}button{border:0;border-radius:8px;backgroun
 <section id="login" class="panel hidden"><h2>Entrar no painel</h2><label>E-mail</label><input id="email" type="email" autocomplete="username">
 <label>Senha</label><input id="password" type="password" autocomplete="current-password"><button id="loginBtn">Entrar</button></section>
 <section id="app" class="hidden">
+<section id="quickPanel" class="panel quick"><h2>⚡ Cadastro Rápido</h2>
+<p class="muted">Cadastre um produto em poucos passos. Você confere e corrige tudo antes de publicar.</p>
+<div id="qStatus" class="qstatus" role="status"></div>
+<h3 class="qstep"><b>1</b>Cole a mensagem da Shopee</h3>
+<label for="qText">Cole aqui as informações da Shopee</label>
+<textarea id="qText" placeholder="No app da Shopee, abra o produto, toque em Compartilhar, copie a mensagem e cole aqui."></textarea>
+<div class="row"><button type="button" id="qIdentify">Identificar produto</button><button type="button" id="qClear" class="secondary">Limpar tudo</button></div>
+<div id="qPreview" class="hidden">
+<h3 class="qstep"><b>2</b>Confira os dados</h3>
+<ul id="qChecks"></ul>
+<label for="qNome">Nome do produto</label><input id="qNome" maxlength="140">
+<div class="row"><div><label for="qCat">Categoria</label><select id="qCat"><option value="">— Escolha a categoria —</option><option>Eletrônicos</option><option>Suplementos</option><option>Beleza</option><option>Casa e Cozinha</option><option>Ofertas Especiais</option></select></div><div></div></div>
+<label for="qDesc">Descrição (você pode editar)</label><textarea id="qDesc"></textarea>
+<div class="row"><div><label for="qMin">Preço mínimo (R$)</label><input id="qMin" type="number" min="0" step="0.01"></div><div><label for="qMax">Preço máximo (R$)</label><input id="qMax" type="number" min="0" step="0.01"></div></div>
+<p class="muted" style="margin-top:-6px">Produto com um preço só: deixe o mínimo e o máximo iguais.</p>
+<label for="qLink">Link de afiliado Shopee</label><input id="qLink" type="url">
+<h3 class="qstep"><b>3</b>Escolha as fotos</h3>
+<input id="qImages" type="file" accept="image/*" multiple>
+<p class="muted">Você pode escolher várias fotos, em mais de uma vez. A primeira foto será a capa. Toque no × para remover uma foto.</p>
+<div id="qThumbs" class="qthumbs"></div>
+<h3 class="qstep"><b>4</b>Publique</h3>
+<button type="button" id="qPublish">Publicar na loja</button>
+</div></section>
 <form id="productForm" class="panel"><h2 id="formTitle">Adicionar produto</h2><input id="productId" type="hidden">
 <label>Nome</label><input id="nome" required maxlength="140">
 <div class="row"><div><label>Categoria</label><select id="cat"><option>Eletrônicos</option><option>Suplementos</option><option>Beleza</option><option>Casa e Cozinha</option><option>Ofertas Especiais</option></select></div>
@@ -71,5 +100,178 @@ $('refreshStats').onclick=()=>loadStats().catch(e=>{$('clickRanking').textConten
 $('statsPeriod').onchange=()=>loadStats().catch(e=>{$('clickRanking').textContent='Erro ao carregar: '+e.message});
 async function edit(id){const {data:p,error}=await db.from('products').select('*').eq('id',id).single();if(error){status(error.message);return}$('productId').value=p.id;$('nome').value=p.nome;$('cat').value=p.categoria;$('desc').value=p.descricao||'';$('precoMin').value=p.preco_min;$('precoMax').value=p.preco_max;$('link').value=p.link_afiliado;$('ativo').value=String(p.ativo);$('formTitle').textContent='Editar produto';$('saveBtn').textContent='Atualizar';window.scrollTo({top:0,behavior:'smooth'})}
 async function removeProduct(id){if(!confirm('Excluir este produto?'))return;const {error}=await db.from('products').delete().eq('id',id);if(error){status(error.message);return}status('Produto excluído.');await load();await loadStats()}
+
+/* ===== Cadastro Rápido ===== */
+(function(){
+const CATS=['Eletrônicos','Suplementos','Beleza','Casa e Cozinha','Ofertas Especiais'];
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const kw=(...a)=>a.map(x=>Array.isArray(x)?x:[x,1]);
+const KW={
+'Eletrônicos':kw('smartwatch','smart watch','relogio inteligente','fone','headset','bluetooth','tws','carregador','cabo usb','usb','celular','smartphone','tablet','notebook','mouse','teclado','caixa de som','camera','power bank','powerbank','led','tomada inteligente','gamer','eletronico'),
+'Suplementos':kw('creatina','creatine','whey','proteina','colageno','vitamina','pre-treino','pre treino','pretreino','bcaa','glutamina','omega','termogenico','suplemento','hipercalorico','magnesio','multivitaminico','cafeina','albumina','maca peruana'),
+'Beleza':kw('gloss','batom',['maquiagem',2],'base facial','rimel','mascara de cilios','sombra','paleta','skincare','hidratante','serum','perfume','esmalte','shampoo','condicionador','creme','pincel','blush','delineador','protetor solar','cabelo','unha','cilios','corretivo','po compacto','lip tint','cosmetico'),
+'Casa e Cozinha':kw('cozinha','panela','frigideira','talher','copo','garrafa','pote','tapete','toalha','lencol','cortina','organizador','prateleira','luminaria','abajur','esponja','vassoura','rodo','dispenser','limpeza','banheiro','lixeira','cabide','tigela','faca','utensilio','decoracao','almofada')
+};
+function suggestCategory(name){
+ const n=norm(name),sc=[];
+ for(const [cat,list] of Object.entries(KW)){let s=0;for(const [k,w] of list){if(new RegExp('\\b'+k+'s?\\b').test(n))s+=w}sc.push([cat,s])}
+ sc.sort((a,b)=>b[1]-a[1]);
+ if(!sc[0][1])return {cat:''};
+ if(sc[1][1]===sc[0][1])return {cat:'',tie:[sc[0][0],sc[1][0]]};
+ return {cat:sc[0][0]};
+}
+const DESC={
+'Eletrônicos':'Tecnologia e praticidade para o seu dia a dia. Veja detalhes, opções e disponibilidade no anúncio da Shopee.',
+'Suplementos':'Para a sua rotina de treino. Confira composição, modo de uso, opções e disponibilidade no anúncio da Shopee.',
+'Beleza':'Uma opção para o seu cuidado pessoal e beleza. Confira cores, conteúdo e disponibilidade no anúncio da Shopee.',
+'Casa e Cozinha':'Praticidade e organização para a sua casa. Confira medidas, opções e disponibilidade no anúncio da Shopee.',
+'Ofertas Especiais':'Oferta selecionada na Shopee. Confira detalhes, opções e disponibilidade no anúncio.'
+};
+const makeDesc=cat=>DESC[cat]||'Confira detalhes, opções e disponibilidade no anúncio da Shopee.';
+
+const NUM='(\\d{1,3}(?:\\.\\d{3})+(?:,\\d{1,2})?|\\d+\\.\\d{2}(?!\\d)|\\d+(?:,\\d{1,2})?)';
+const toNum=s=>{s=String(s);if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(!/^\d+\.\d{2}$/.test(s))s=s.replace(/\./g,'');return Number(s)};
+const RANGE=new RegExp('R\\$\\s*'+NUM+'\\s*(?:-|–|—|até|ate|a)\\s*(?:R\\$\\s*)?'+NUM,'i');
+const SINGLE=new RegExp('R\\$\\s*'+NUM,'gi');
+const NOT_PRICE=/frete|cupom|desconto|\boff\b|economi|parcel|\b\d+\s*x\s*(?:de\s*)?R\$|cashback|moedas|voucher|reembolso|acima de|taxa/i;
+const LINK=/https?:\/\/(?:[\w-]+\.)*(?:shopee\.[a-z.]{2,}|shp\.ee|shope\.ee)\/[^\s<>"'`]*/gi;
+const LINK_NOSCHEME=/(?:^|\s)((?:[\w-]+\.)*(?:shopee\.[a-z.]{2,}|shp\.ee|shope\.ee)\/[^\s<>"'`]+)/i;
+const trimLink=u=>u.replace(/[.,;:!?)\]}]+$/,'');
+
+function parseShopee(raw){
+ const text=String(raw||'').replace(/\r/g,'').replace(/\u00a0/g,' ');
+ const out={nome:'',min:null,max:null,link:'',notes:[]};
+ // link
+ const found=[...new Set((text.match(LINK)||[]).map(trimLink))];
+ if(found.length){out.link=found[0];if(found.length>1)out.notes.push('Encontrei mais de um link da Shopee. Usei o primeiro; confira.')}
+ else{const m=text.match(LINK_NOSCHEME);if(m){out.link='https://'+trimLink(m[1]);out.notes.push('O link veio sem "https://". Eu acrescentei; confira.')}}
+ // linhas
+ const lines=text.split('\n').map(s=>s.trim()).filter(Boolean);
+ // preço
+ const priceLines=lines.filter(l=>/R\$/i.test(l)&&!NOT_PRICE.test(l));
+ const joined=priceLines.join('\n');
+ const hasDePor=/\bde\s+R\$\s*\d/i.test(joined)&&new RegExp('\\bpor\\s+R\\$\\s*'+NUM,'i').test(joined);
+ let vals=[];
+ if(hasDePor){const m=joined.match(new RegExp('\\bpor\\s+R\\$\\s*'+NUM,'i'));vals=[toNum(m[1])];out.notes.push('A mensagem tem "de ... por ...". Usei o preço depois de "por"; confira.')}
+ else{for(const l of priceLines){const r=l.match(RANGE);if(r){vals.push(toNum(r[1]),toNum(r[2]))}else{for(const m of l.matchAll(SINGLE))vals.push(toNum(m[1]))}}}
+ vals=[...new Set(vals.filter(v=>isFinite(v)&&v>0))].sort((a,b)=>a-b);
+ if(vals.length){out.min=vals[0];out.max=vals[vals.length-1];if(vals.length>2)out.notes.push('Encontrei vários preços na mensagem. Usei o menor e o maior; confira.')}
+ // nome
+ const strip=s=>s.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').replace(/^[\s*_~"“”'‘’|•\-–—:;,.!?]+|[\s*_~"“”'‘’|•\-–—:;,.!?]+$/gu,'');
+ const BOIL=/\b(shopee|app|aplicativo|clique|baixe|acesse|copie|compartilh\w*|confira|olha|veja|encontrei|achei)\b/i;
+ const PRICE_ANY=new RegExp('(?:\\b(?:de|por|a partir de)\\s+)?R\\$\\s*'+NUM+'(?:\\s*(?:-|–|—|até|ate|a)\\s*(?:R\\$\\s*)?'+NUM+')?','gi');
+ for(let l of lines){
+  l=l.replace(/https?:\/\/\S+/gi,' ').replace(/(?:^|\s)(?:[\w-]+\.)*(?:shopee\.[a-z.]{2,}|shp\.ee|shope\.ee)\/\S+/gi,' ');
+  l=l.replace(PRICE_ANY,' ');
+  l=l.replace(/^[^:]{0,70}\b(?:confira|olha|veja|encontrei|achei|compartilh\w*)\b[^:]*:\s*/i,'');
+  // Remove frases comuns do compartilhamento da Shopee sem remover o nome do produto.
+  l=l.replace(/^\s*(?:d[eê]\s+uma\s+olhada\s+em|olha\s+s[oó]|veja\s+s[oó]|confira)\s+/i,'');
+  l=l.replace(/\s*compre\s+na\s+shopee\s+agora!?\.?\s*$/i,'');
+  let m=l.match(/^\s*\[(.+)\]\s*$/);if(m)l=m[1];
+  l=strip(l).replace(/\s*[|\-–]\s*Shopee(?:\s+Brasil)?\s*$/i,'');
+  l=strip(l).replace(/\s{2,}/g,' ');
+  if((l.match(/\p{L}/gu)||[]).length<3)continue;
+  if(BOIL.test(l)&&l.length<90)continue;
+  out.nome=l.slice(0,140);break;
+ }
+ return out;
+}
+
+// ---------- tela ----------
+let qFiles=[],descTouched=false,qState={id:null,urls:null,sig:'',imgDone:false,capaDone:false};
+const F=['qNome','qCat','qDesc','qMin','qMax','qLink'];
+function setQ(msg,kind){const el=$('qStatus');el.textContent=msg||'';el.className='qstatus '+(kind||'');el.style.display=msg?'block':'none'}
+const miss=(id,on)=>$(id).classList.toggle('qmiss',!!on);
+F.forEach(id=>$(id).addEventListener('input',()=>miss(id,false)));
+$('qCat').addEventListener('change',()=>{miss('qCat',false);if(!descTouched)$('qDesc').value=makeDesc($('qCat').value)});
+$('qDesc').addEventListener('input',()=>{descTouched=true});
+const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+function renderThumbs(){
+ const box=$('qThumbs');box.querySelectorAll('img').forEach(i=>URL.revokeObjectURL(i.src));box.innerHTML='';
+ qFiles.forEach((f,i)=>{const d=document.createElement('div');d.className='qthumb';const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='';const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Remover foto');x.onclick=()=>{qFiles.splice(i,1);renderThumbs()};d.append(im,x);if(i===0){const c=document.createElement('em');c.textContent='CAPA';d.append(c)}box.append(d)});
+}
+$('qImages').addEventListener('change',e=>{const add=[...e.target.files].filter(f=>f.type.startsWith('image/'));qFiles.push(...add);e.target.value='';miss('qImages',false);renderThumbs()});
+
+function fullReset(){
+ $('qText').value='';F.forEach(id=>{$(id).value='';miss(id,false)});qFiles=[];renderThumbs();descTouched=false;
+ qState={id:null,urls:null,sig:'',imgDone:false,capaDone:false};$('qPreview').classList.add('hidden');$('qChecks').innerHTML='';
+}
+$('qClear').onclick=()=>{fullReset();setQ('')};
+
+$('qIdentify').onclick=()=>{
+ const t=$('qText').value;
+ if(!t.trim()){setQ('Cole primeiro a mensagem da Shopee no campo acima.','err');return}
+ const r=parseShopee(t),sg=r.nome?suggestCategory(r.nome):{cat:''};
+ qState={id:null,urls:null,sig:'',imgDone:false,capaDone:false};descTouched=false;qFiles=[];renderThumbs();
+ $('qNome').value=r.nome;$('qLink').value=r.link;
+ $('qMin').value=r.min!=null?r.min.toFixed(2):'';$('qMax').value=r.max!=null?r.max.toFixed(2):'';
+ $('qCat').value=sg.cat;$('qDesc').value=makeDesc(sg.cat);
+ miss('qNome',!r.nome);miss('qLink',!r.link);miss('qMin',r.min==null);miss('qMax',r.max==null);miss('qCat',!sg.cat);
+ const ck=[];const add=(ok,s)=>ck.push([ok,s]);
+ add(!!r.nome,r.nome?'Nome identificado.':'Não consegui identificar o nome. Preencha à mão.');
+ if(r.min==null)add(false,'Não consegui identificar o preço. Preencha à mão.');
+ else add(true,r.min===r.max?'Preço único identificado: '+fmt(r.min)+'.':'Faixa de preços identificada: '+fmt(r.min)+' a '+fmt(r.max)+'.');
+ add(!!r.link,r.link?'Link da Shopee identificado.':'Não encontrei o link da Shopee. Cole o link no campo do link.');
+ if(sg.cat)add(true,'Categoria sugerida: '+sg.cat+'. Confira se está certa.');
+ else add(false,sg.tie?'Não consegui decidir entre '+sg.tie.join(' e ')+'. Escolha a categoria.':'Não consegui sugerir a categoria. Escolha uma.');
+ add(true,'Descrição criada a partir da categoria, sem informações novas sobre o produto. Edite se quiser.');
+ r.notes.forEach(n=>add(false,n));
+ const ul=$('qChecks');ul.innerHTML='';ck.forEach(([ok,s])=>{const li=document.createElement('li');li.className=ok?'ok':'warn';li.textContent=(ok?'✔ ':'⚠ ')+s;ul.append(li)});
+ $('qPreview').classList.remove('hidden');
+ const pend=ck.filter(c=>!c[0]).length;
+ setQ(pend?'Confira os campos destacados em laranja antes de publicar.':'Tudo identificado. Confira os dados, escolha as fotos e publique.',pend?'':'ok');
+ $('qPreview').scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+function readForm(){
+ const v={nome:$('qNome').value.trim(),cat:$('qCat').value,desc:$('qDesc').value.trim(),link:$('qLink').value.trim(),min:$('qMin').value===''?NaN:Number($('qMin').value),max:$('qMax').value===''?NaN:Number($('qMax').value)};
+ const bad=[];
+ if(!v.nome){bad.push('o nome');miss('qNome',true)}
+ if(!CATS.includes(v.cat)){bad.push('a categoria');miss('qCat',true)}
+ if(!isFinite(v.min)||v.min<0){bad.push('o preço mínimo');miss('qMin',true)}
+ if(!isFinite(v.max)||v.max<0){bad.push('o preço máximo');miss('qMax',true)}
+ if(isFinite(v.min)&&isFinite(v.max)&&v.max<v.min){bad.push('os preços (o máximo não pode ser menor que o mínimo)');miss('qMin',true);miss('qMax',true)}
+ if(!/^https?:\/\/\S+$/i.test(v.link)){bad.push('o link da Shopee');miss('qLink',true)}
+ if(!qFiles.length){bad.push('pelo menos uma foto');miss('qImages',true)}
+ return {v,bad};
+}
+
+$('qPublish').onclick=async()=>{
+ const {v,bad}=readForm();
+ if(bad.length){setQ('Antes de publicar, confira: '+bad.join(', ')+'.','err');return}
+ const btn=$('qPublish');btn.disabled=true;
+ try{
+  const first=!qState.id;
+  if(first){
+   setQ('Verificando se o produto já existe...');
+   try{const {data:dup}=await db.from('products').select('id,nome').eq('link_afiliado',v.link).limit(1);
+    if(dup&&dup.length&&!confirm('Já existe um produto com este mesmo link: "'+dup[0].nome+'". Cadastrar mesmo assim?')){setQ('Cadastro cancelado.');btn.disabled=false;return}}catch(e){}
+   qState.id=crypto.randomUUID();
+  }
+  const id=qState.id;
+  // 1) produto criado oculto: só aparece na loja no final
+  setQ('1/4 · Salvando os dados do produto...');
+  let r=await db.from('products').upsert({id,nome:v.nome,categoria:v.cat,descricao:v.desc,preco_min:v.min,preco_max:v.max,link_afiliado:v.link,ativo:false,updated_at:new Date().toISOString()});
+  if(r.error)throw r.error;
+  // 2) fotos
+  const sig=qFiles.map(f=>f.name+':'+f.size).join('|');
+  if(!qState.imgDone&&(!qState.urls||qState.sig!==sig)){setQ('2/4 · Enviando '+qFiles.length+' foto(s)...');qState.urls=await upload(qFiles,id);qState.sig=sig}
+  const urls=qState.urls;
+  if(!qState.imgDone){setQ('3/4 · Registrando as fotos na galeria...');r=await db.from('product_images').insert(urls.map((image_url,i)=>({product_id:id,image_url,ordem:i})));if(r.error)throw r.error;qState.imgDone=true}
+  if(!qState.capaDone){r=await db.from('products').update({foto_capa:urls[0]}).eq('id',id);if(r.error)throw r.error;qState.capaDone=true}
+  // 3) publicar
+  setQ('4/4 · Publicando na loja...');
+  r=await db.from('products').update({ativo:true,updated_at:new Date().toISOString()}).eq('id',id);
+  if(r.error)throw r.error;
+  const nome=v.nome;fullReset();
+  setQ('✔ Produto "'+nome+'" publicado! Ele já aparece na loja (atualize a página da loja para ver).','ok');
+  await load();try{await loadStats()}catch(e){}
+ }catch(err){
+  setQ('Não foi possível concluir: '+(err&&err.message?err.message:err)+'\nO produto ainda NÃO aparece na loja. Clique em "Publicar na loja" para tentar de novo.','err');
+ }finally{btn.disabled=false}
+};
+})();
+
 boot().catch(e=>status('Erro de conexão/permissão: '+e.message));
 </script></body></html>
