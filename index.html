@@ -70,6 +70,54 @@ footer{border-top:1px solid var(--line);color:#89929e;text-align:center;padding:
 .thumbs img{width:100%;height:100%;object-fit:contain}
 .modal h3{margin:10px 44px 0 0}.modal .buy{margin-top:14px}
 
+
+/* RD IMPORTS313 — acabamento premium marketplace */
+:root{--bg:#08090b;--surface:#11151b;--surface2:#191f27;--line:#29313b;--orange:#ff7417;--orange2:#ff9a42;--text:#f7f8fa;--muted:#aab2bd;--radius:18px}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(255,116,23,.13),transparent 34%),#08090b}
+.announcement{background:#f4771a;color:#1a1008;font-size:.72rem;font-weight:800;letter-spacing:.025em;padding:8px 0;text-align:center}
+.announcement a{text-decoration:underline;text-underline-offset:3px}
+header{background:rgba(8,9,11,.94);border-bottom:1px solid rgba(255,255,255,.09)}
+.nav{min-height:76px}
+.brand{letter-spacing:-.055em}
+nav a{font-size:.78rem}
+.hero{padding:clamp(70px,9vw,118px) 0;background:radial-gradient(ellipse at 78% 46%,rgba(255,116,23,.28),transparent 38%),linear-gradient(115deg,#0d1015 0%,#17120f 57%,#281508 100%)}
+.hero h1{max-width:800px;font-size:clamp(2.8rem,7vw,5.6rem)}
+.hero p{font-size:1.04rem;line-height:1.8}
+.hero .cta{padding:15px 25px}
+.benefits{margin-top:18px;margin-bottom:20px}
+.benefits div{border-radius:13px;background:linear-gradient(145deg,#171c23,#101318);font-size:.82rem}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+.section-heading h2{margin:6px 0 7px}
+.eyebrow{display:inline-block;color:var(--orange2);font-size:.68rem;font-weight:900;letter-spacing:.16em}
+.section-lead{color:var(--muted);font-size:.9rem;margin:0;max-width:620px}
+.live-tag{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid #315b42;background:#102319;color:#9de0b5;border-radius:30px;padding:8px 12px;font-size:.68rem;font-weight:800}
+.live-tag i{width:7px;height:7px;border-radius:50%;background:#43d17d;box-shadow:0 0 0 4px #43d17d20}
+.filters{padding:13px;background:#10141a;border:1px solid var(--line);border-radius:15px}
+.filters input,.filters select{background:#090c10;border-color:#303946}
+.grid{gap:18px}
+.card{border-radius:17px;background:linear-gradient(160deg,#191e26,#101318);box-shadow:0 8px 24px #0003}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 42px #0006,0 0 0 1px #ff74172b}
+.cover{height:260px;min-height:260px;flex-basis:260px;background:linear-gradient(145deg,#f8f8f8,#e9e9e9)}
+.info{padding:18px}
+.info h3{font-size:.97rem;min-height:2.6em}
+.category{letter-spacing:.13em}
+.price{font-size:1.2rem}
+.buy{border-radius:10px}
+.cats{gap:9px}
+.cat{padding:11px 17px;background:#11161d}
+.promise-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:0;padding-bottom:22px}
+.promise-row div{display:flex;align-items:center;gap:12px;padding:15px 17px;border:1px solid var(--line);border-radius:13px;background:#11151b;color:#dfe4ea;font-size:.78rem;font-weight:700}
+.promise-row b{color:var(--orange2);font-size:1.05rem}
+.about-card{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(22px,4vw,36px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#171b22,#101318)}
+.about-card h3{font-size:1.45rem;margin:8px 0}
+.about-card p{max-width:720px;color:var(--muted);margin:0;line-height:1.8}
+.outline-cta{white-space:nowrap;border:1px solid #59616d;border-radius:10px;padding:12px 16px;font-weight:800;font-size:.82rem}
+.outline-cta:hover{border-color:var(--orange);color:var(--orange2)}
+footer{padding:34px 0;line-height:1.8}
+.social-panel,.support-panel{box-shadow:0 16px 40px #0003}
+@media(max-width:760px){.section-heading{align-items:flex-start;flex-direction:column}.live-tag{order:-1}.promise-row{grid-template-columns:1fr}.about-card{align-items:flex-start;flex-direction:column}.cover{height:205px;min-height:205px;flex-basis:205px}}
+@media(max-width:480px){.announcement{font-size:.62rem}.nav{min-height:66px}.section-heading h2{font-size:1.55rem}.cover{height:160px;min-height:160px;flex-basis:160px}.info{padding:11px}.promise-row div{padding:12px}.about-card h3{font-size:1.2rem}}
+
 .social-panel,.support-panel{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px;padding:clamp(22px,4vw,38px);background:linear-gradient(145deg,#171b21,#101317);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .social-copy h2,.support-panel h2{margin:8px 0 12px}
 .social-copy h2 span,.support-panel h2 span{color:var(--orange2)}
@@ -81,19 +129,69 @@ footer{border-top:1px solid var(--line);color:#89929e;text-align:center;padding:
 .whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:25;width:62px;height:62px;display:grid;place-items:center;border-radius:50%;background:#20c66b;color:#fff;box-shadow:0 8px 28px #0008;border:2px solid #ffffff30;transition:transform .2s,filter .2s}
 .whatsapp-float:hover{transform:translateY(-4px) scale(1.04);filter:brightness(1.08)}
 .whatsapp-float svg{width:34px;height:34px;fill:currentColor}
-@media(max-width:760px){.social-panel,.support-panel{grid-template-columns:1fr;gap:20px}.whatsapp-float{right:14px;bottom:14px;width:56px;height:56px}.whatsapp-float svg{width:30px;height:30px}}
+@media(max-width:760px){
+/* RD IMPORTS313 — acabamento premium marketplace */
+:root{--bg:#08090b;--surface:#11151b;--surface2:#191f27;--line:#29313b;--orange:#ff7417;--orange2:#ff9a42;--text:#f7f8fa;--muted:#aab2bd;--radius:18px}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(255,116,23,.13),transparent 34%),#08090b}
+.announcement{background:#f4771a;color:#1a1008;font-size:.72rem;font-weight:800;letter-spacing:.025em;padding:8px 0;text-align:center}
+.announcement a{text-decoration:underline;text-underline-offset:3px}
+header{background:rgba(8,9,11,.94);border-bottom:1px solid rgba(255,255,255,.09)}
+.nav{min-height:76px}
+.brand{letter-spacing:-.055em}
+nav a{font-size:.78rem}
+.hero{padding:clamp(70px,9vw,118px) 0;background:radial-gradient(ellipse at 78% 46%,rgba(255,116,23,.28),transparent 38%),linear-gradient(115deg,#0d1015 0%,#17120f 57%,#281508 100%)}
+.hero h1{max-width:800px;font-size:clamp(2.8rem,7vw,5.6rem)}
+.hero p{font-size:1.04rem;line-height:1.8}
+.hero .cta{padding:15px 25px}
+.benefits{margin-top:18px;margin-bottom:20px}
+.benefits div{border-radius:13px;background:linear-gradient(145deg,#171c23,#101318);font-size:.82rem}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+.section-heading h2{margin:6px 0 7px}
+.eyebrow{display:inline-block;color:var(--orange2);font-size:.68rem;font-weight:900;letter-spacing:.16em}
+.section-lead{color:var(--muted);font-size:.9rem;margin:0;max-width:620px}
+.live-tag{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid #315b42;background:#102319;color:#9de0b5;border-radius:30px;padding:8px 12px;font-size:.68rem;font-weight:800}
+.live-tag i{width:7px;height:7px;border-radius:50%;background:#43d17d;box-shadow:0 0 0 4px #43d17d20}
+.filters{padding:13px;background:#10141a;border:1px solid var(--line);border-radius:15px}
+.filters input,.filters select{background:#090c10;border-color:#303946}
+.grid{gap:18px}
+.card{border-radius:17px;background:linear-gradient(160deg,#191e26,#101318);box-shadow:0 8px 24px #0003}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 42px #0006,0 0 0 1px #ff74172b}
+.cover{height:260px;min-height:260px;flex-basis:260px;background:linear-gradient(145deg,#f8f8f8,#e9e9e9)}
+.info{padding:18px}
+.info h3{font-size:.97rem;min-height:2.6em}
+.category{letter-spacing:.13em}
+.price{font-size:1.2rem}
+.buy{border-radius:10px}
+.cats{gap:9px}
+.cat{padding:11px 17px;background:#11161d}
+.promise-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:0;padding-bottom:22px}
+.promise-row div{display:flex;align-items:center;gap:12px;padding:15px 17px;border:1px solid var(--line);border-radius:13px;background:#11151b;color:#dfe4ea;font-size:.78rem;font-weight:700}
+.promise-row b{color:var(--orange2);font-size:1.05rem}
+.about-card{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(22px,4vw,36px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#171b22,#101318)}
+.about-card h3{font-size:1.45rem;margin:8px 0}
+.about-card p{max-width:720px;color:var(--muted);margin:0;line-height:1.8}
+.outline-cta{white-space:nowrap;border:1px solid #59616d;border-radius:10px;padding:12px 16px;font-weight:800;font-size:.82rem}
+.outline-cta:hover{border-color:var(--orange);color:var(--orange2)}
+footer{padding:34px 0;line-height:1.8}
+.social-panel,.support-panel{box-shadow:0 16px 40px #0003}
+@media(max-width:760px){.section-heading{align-items:flex-start;flex-direction:column}.live-tag{order:-1}.promise-row{grid-template-columns:1fr}.about-card{align-items:flex-start;flex-direction:column}.cover{height:205px;min-height:205px;flex-basis:205px}}
+@media(max-width:480px){.announcement{font-size:.62rem}.nav{min-height:66px}.section-heading h2{font-size:1.55rem}.cover{height:160px;min-height:160px;flex-basis:160px}.info{padding:11px}.promise-row div{padding:12px}.about-card h3{font-size:1.2rem}}
+
+.social-panel,.support-panel{grid-template-columns:1fr;gap:20px}.whatsapp-float{right:14px;bottom:14px;width:56px;height:56px}.whatsapp-float svg{width:30px;height:30px}}
 
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hero:after{right:-100px;opacity:.55}}
 @media(max-width:760px){.wrap{width:calc(100% - 28px)}.nav{min-height:70px}nav{gap:11px;font-size:.72rem}.grid{gap:11px}.cover{height:190px;min-height:190px;flex-basis:190px}.info{padding:13px}.info h3{font-size:.91rem}.info p{font-size:.78rem}.benefits{grid-template-columns:1fr;gap:8px}.benefits div{padding:12px}.hero{padding:52px 0}.hero:after{width:220px;height:220px;right:-125px}}
 @media(max-width:480px){.wrap{width:calc(100% - 22px)}.nav{min-height:66px;gap:8px}nav{gap:8px;font-size:.66rem}nav a:nth-child(3){display:none}.brand{font-size:1.12rem}.brand small{font-size:.55rem}.cover{height:155px;min-height:155px;flex-basis:155px}.info{padding:10px;gap:8px}.info h3{font-size:.84rem}.info p{font-size:.73rem}.price{font-size:1rem}.buy{font-size:.76rem;padding:10px 8px}.count{font-size:.62rem;padding:5px 8px}.section{padding:30px 0}.filters input{min-width:100%}.filters select{width:100%}.hero h1{font-size:2.45rem}.benefits div{font-size:.8rem}}
 </style></head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#inicio">RD IMPORTS<b>313</b><small>Achadinhos e ofertas da Shopee</small></a><nav><a href="#inicio">Início</a><a href="#categorias">Categorias</a><a href="#produtos">Produtos</a><a href="#sobre">Sobre</a><a href="#tiktok">TikTok</a><a href="#suporte">Suporte</a></nav></div></header>
+<div class="announcement"><div class="wrap">✨ Achadinhos selecionados • Ofertas atualizadas na Shopee • <a href="#produtos">Confira agora</a></div></div>
+<header><div class="wrap nav"><a class="brand" href="#inicio" aria-label="RD IMPORTS313 - página inicial">RD IMPORTS<b>313</b><small>Achadinhos e ofertas da Shopee</small></a><nav><a href="#inicio">Início</a><a href="#categorias">Categorias</a><a href="#produtos">Produtos</a><a href="#sobre">Sobre</a><a href="#tiktok">TikTok</a><a href="#suporte">Suporte</a></nav></div></header>
 <main id="inicio"><section class="hero"><div class="wrap"><h1>Achadinhos<br><span>que valem a pena!</span></h1><p>Produtos selecionados de tecnologia, beleza e muito mais. Veja as fotos, confira os detalhes e acesse a oferta na Shopee.</p><a class="cta" href="#produtos">Ver produtos na Shopee →</a></div></section>
 <div class="wrap benefits"><div>🛍️ Links de afiliado Shopee</div><div>🧡 Achadinhos selecionados</div><div>📱 Vitrine otimizada para celular</div></div>
-<section class="section wrap" id="produtos"><h2>Destaques da <span>RD IMPORTS313</span></h2><div class="filters"><input id="search" type="search" placeholder="Buscar produto..."><select id="filter"><option value="">Todas as categorias</option></select></div><div class="grid" id="grid"><p>Carregando produtos...</p></div><p class="disclosure">Aviso: esta é uma vitrine de afiliado. Podemos receber comissão por compras realizadas pelos links, sem custo adicional indicado ao comprador. Preços, opções e disponibilidade são definidos pela Shopee e podem mudar.</p></section>
+<section class="section wrap" id="produtos"><div class="section-heading"><div><span class="eyebrow">SELEÇÃO DA LOJA</span><h2>Encontre seu próximo <span>achadinho</span></h2><p class="section-lead">Produtos escolhidos para facilitar seu dia a dia, com acesso direto às ofertas na Shopee.</p></div><span class="live-tag"><i></i> Vitrine atualizada</span></div><div class="filters"><input id="search" type="search" placeholder="Buscar produto..."><select id="filter"><option value="">Todas as categorias</option></select></div><div class="grid" id="grid"><p>Carregando produtos...</p></div><p class="disclosure">Aviso: esta é uma vitrine de afiliado. Podemos receber comissão por compras realizadas pelos links, sem custo adicional indicado ao comprador. Preços, opções e disponibilidade são definidos pela Shopee e podem mudar.</p></section>
 <section class="section wrap" id="categorias"><h2>Explore por <span>categoria</span></h2><div class="cats" id="cats"></div></section>
-<section class="section wrap" id="sobre"><h2>Sobre a <span>RD IMPORTS313</span></h2><p style="color:#bbb">Uma vitrine de achadinhos e ofertas. Ao clicar em comprar, você será direcionado à Shopee pelo nosso link de afiliado.</p></section></main>
+<section class="wrap promise-row" aria-label="Informações da loja"><div><b>01</b><span>Curadoria de achadinhos</span></div><div><b>02</b><span>Compra pela Shopee</span></div><div><b>03</b><span>Atendimento pelo WhatsApp</span></div></section>
+<section class="section wrap" id="sobre"><h2>Sobre a <span>RD IMPORTS313</span></h2><div class="about-card"><div><span class="eyebrow">SOBRE A NOSSA VITRINE</span><h3>Boas escolhas, sem complicação.</h3><p>Na RD IMPORTS313 reunimos achadinhos de diferentes categorias para você descobrir produtos interessantes em um só lugar. Ao escolher um item, você segue para a Shopee para conferir as condições da oferta.</p></div><a class="outline-cta" href="#suporte">Fale com a gente →</a></div></section></main>
 
 <section class="section wrap" id="tiktok">
   <div class="social-panel">
