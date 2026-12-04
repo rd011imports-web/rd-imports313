@@ -1,38 +1,5 @@
 [
-  {
-    "id": "smartwatch-s11-pro-mini",
-    "nome": "Smartwatch S11 Pro Mini",
-    "desc": "Tecnologia, estilo e praticidade no seu dia a dia.",
-    "cat": "Eletrônicos",
-    "preco": "",
-    "link": "",
-    "foto": ""
-  },
-  {
-    "id": "dark-lab-pure-creatine",
-    "nome": "Dark Lab Pure Creatine",
-    "desc": "Mais desempenho e força nos seus treinos.",
-    "cat": "Suplementos",
-    "preco": "",
-    "link": "",
-    "foto": ""
-  },
-  {
-    "id": "organizador-maquiagem-360",
-    "nome": "Organizador de Maquiagem 360°",
-    "desc": "Praticidade e organização para sua penteadeira.",
-    "cat": "Beleza",
-    "preco": "",
-    "link": "",
-    "foto": ""
-  },
-  {
-    "id": "escova-2-em-1-dispenser",
-    "nome": "Escova 2 em 1 com Dispenser",
-    "desc": "Limpeza prática e eficiente para sua cozinha.",
-    "cat": "Casa e Cozinha",
-    "preco": "",
-    "link": "",
-    "foto": ""
-  }
+ {"id":"smartwatch-s11","nome":"Smartwatch S11 Pro Mini","desc":"Relógio inteligente com tela anunciada de 2,01 polegadas, chamadas Bluetooth e notificações. Consulte as opções e detalhes no anúncio.","cat":"Eletrônicos","preco":"","link":"https://collshp.com/rdimports313773?linkId=47951819&view=storefront","foto":"imagens/smartwatch/01.jpg","fotos":["imagens/smartwatch/01.jpg","imagens/smartwatch/02.jpg","imagens/smartwatch/03.jpg","imagens/smartwatch/04.jpg","imagens/smartwatch/05.jpg","imagens/smartwatch/06.jpg","imagens/smartwatch/07.jpg","imagens/smartwatch/08.jpg","imagens/smartwatch/09.jpg"]},
+ {"id":"dark-lab-creatine","nome":"Dark Lab Pure Creatine","desc":"Creatina Pure Creatine da Dark Lab. Confira no anúncio os pesos, apresentações, composição e disponibilidade de cada opção.","cat":"Suplementos","preco":"","link":"https://collshp.com/rdimports313773?linkId=47957351&view=storefront","foto":"imagens/creatina/01.jpg","fotos":["imagens/creatina/01.jpg","imagens/creatina/02.jpg","imagens/creatina/03.jpg","imagens/creatina/04.jpg","imagens/creatina/05.jpg","imagens/creatina/06.jpg","imagens/creatina/07.jpg","imagens/creatina/08.jpg","imagens/creatina/09.jpg","imagens/creatina/10.jpg"]},
+ {"id":"gloss-framboesa","nome":"Gloss Franbôesa by Franciny Ehlke","desc":"Gloss labial Franbôesa com embalagem temática de framboesa. Consulte cores, conteúdo e disponibilidade no anúncio.","cat":"Beleza","preco":"","link":"https://collshp.com/rdimports313773?linkId=47935273&view=storefront","foto":"imagens/beleza/01.jpg","fotos":["imagens/beleza/01.jpg","imagens/beleza/02.jpg","imagens/beleza/03.jpg"]}
 ]
