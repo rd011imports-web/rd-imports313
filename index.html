@@ -69,19 +69,69 @@ footer{border-top:1px solid var(--line);color:#89929e;text-align:center;padding:
 .thumbs button.active{border-color:var(--orange)}
 .thumbs img{width:100%;height:100%;object-fit:contain}
 .modal h3{margin:10px 44px 0 0}.modal .buy{margin-top:14px}
+
+.social-panel,.support-panel{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px;padding:clamp(22px,4vw,38px);background:linear-gradient(145deg,#171b21,#101317);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.social-copy h2,.support-panel h2{margin:8px 0 12px}
+.social-copy h2 span,.support-panel h2 span{color:var(--orange2)}
+.social-copy p,.support-panel p{color:var(--muted);max-width:540px;margin:0 0 22px}
+.tiktok-embed-wrap{display:flex;justify-content:center;min-width:0}
+.tiktok-embed{margin:0!important}
+.whatsapp-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:#20c66b;color:#062b16;padding:15px 22px;border-radius:12px;font-weight:900;box-shadow:0 9px 25px #20c66b30;justify-self:start}
+.whatsapp-cta svg{width:26px;height:26px;fill:currentColor}
+.whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:25;width:62px;height:62px;display:grid;place-items:center;border-radius:50%;background:#20c66b;color:#fff;box-shadow:0 8px 28px #0008;border:2px solid #ffffff30;transition:transform .2s,filter .2s}
+.whatsapp-float:hover{transform:translateY(-4px) scale(1.04);filter:brightness(1.08)}
+.whatsapp-float svg{width:34px;height:34px;fill:currentColor}
+@media(max-width:760px){.social-panel,.support-panel{grid-template-columns:1fr;gap:20px}.whatsapp-float{right:14px;bottom:14px;width:56px;height:56px}.whatsapp-float svg{width:30px;height:30px}}
+
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hero:after{right:-100px;opacity:.55}}
 @media(max-width:760px){.wrap{width:calc(100% - 28px)}.nav{min-height:70px}nav{gap:11px;font-size:.72rem}.grid{gap:11px}.cover{height:190px;min-height:190px;flex-basis:190px}.info{padding:13px}.info h3{font-size:.91rem}.info p{font-size:.78rem}.benefits{grid-template-columns:1fr;gap:8px}.benefits div{padding:12px}.hero{padding:52px 0}.hero:after{width:220px;height:220px;right:-125px}}
 @media(max-width:480px){.wrap{width:calc(100% - 22px)}.nav{min-height:66px;gap:8px}nav{gap:8px;font-size:.66rem}nav a:nth-child(3){display:none}.brand{font-size:1.12rem}.brand small{font-size:.55rem}.cover{height:155px;min-height:155px;flex-basis:155px}.info{padding:10px;gap:8px}.info h3{font-size:.84rem}.info p{font-size:.73rem}.price{font-size:1rem}.buy{font-size:.76rem;padding:10px 8px}.count{font-size:.62rem;padding:5px 8px}.section{padding:30px 0}.filters input{min-width:100%}.filters select{width:100%}.hero h1{font-size:2.45rem}.benefits div{font-size:.8rem}}
 </style></head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#inicio">RD IMPORTS<b>313</b><small>Achadinhos e ofertas da Shopee</small></a><nav><a href="#inicio">Início</a><a href="#categorias">Categorias</a><a href="#produtos">Produtos</a><a href="#sobre">Sobre</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="#inicio">RD IMPORTS<b>313</b><small>Achadinhos e ofertas da Shopee</small></a><nav><a href="#inicio">Início</a><a href="#categorias">Categorias</a><a href="#produtos">Produtos</a><a href="#sobre">Sobre</a><a href="#tiktok">TikTok</a><a href="#suporte">Suporte</a></nav></div></header>
 <main id="inicio"><section class="hero"><div class="wrap"><h1>Achadinhos<br><span>que valem a pena!</span></h1><p>Produtos selecionados de tecnologia, beleza e muito mais. Veja as fotos, confira os detalhes e acesse a oferta na Shopee.</p><a class="cta" href="#produtos">Ver produtos na Shopee →</a></div></section>
 <div class="wrap benefits"><div>🛍️ Links de afiliado Shopee</div><div>🧡 Achadinhos selecionados</div><div>📱 Vitrine otimizada para celular</div></div>
 <section class="section wrap" id="produtos"><h2>Destaques da <span>RD IMPORTS313</span></h2><div class="filters"><input id="search" type="search" placeholder="Buscar produto..."><select id="filter"><option value="">Todas as categorias</option></select></div><div class="grid" id="grid"><p>Carregando produtos...</p></div><p class="disclosure">Aviso: esta é uma vitrine de afiliado. Podemos receber comissão por compras realizadas pelos links, sem custo adicional indicado ao comprador. Preços, opções e disponibilidade são definidos pela Shopee e podem mudar.</p></section>
 <section class="section wrap" id="categorias"><h2>Explore por <span>categoria</span></h2><div class="cats" id="cats"></div></section>
 <section class="section wrap" id="sobre"><h2>Sobre a <span>RD IMPORTS313</span></h2><p style="color:#bbb">Uma vitrine de achadinhos e ofertas. Ao clicar em comprar, você será direcionado à Shopee pelo nosso link de afiliado.</p></section></main>
+
+<section class="section wrap" id="tiktok">
+  <div class="social-panel">
+    <div class="social-copy">
+      <span class="category">SIGA A GENTE</span>
+      <h2>RD IMPORTS313 no <span>TikTok</span></h2>
+      <p>Acompanhe nossos vídeos, novidades, demonstrações e achadinhos. Siga o perfil para não perder as próximas ofertas!</p>
+      <a class="cta" href="https://www.tiktok.com/@rdimports313oficial" target="_blank" rel="noopener">Ver perfil no TikTok ↗</a>
+    </div>
+    <div class="tiktok-embed-wrap">
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@rdimports313oficial" data-unique-id="rdimports313oficial" data-embed-type="creator" style="max-width:780px;min-width:288px;">
+        <section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@rdimports313oficial">@rdimports313oficial</a></section>
+      </blockquote>
+    </div>
+  </div>
+</section>
+<section class="section wrap" id="suporte">
+  <div class="support-panel">
+    <div>
+      <span class="category">ATENDIMENTO</span>
+      <h2>Precisa de <span>ajuda?</span></h2>
+      <p>Fale com nosso suporte pelo WhatsApp. Estamos aqui para ajudar com dúvidas sobre nossa vitrine e os produtos divulgados.</p>
+    </div>
+    <a class="whatsapp-cta" href="https://wa.me/5511910562592?text=Ol%C3%A1%21%20Vim%20pelo%20site%20RD%20IMPORTS313%20e%20preciso%20de%20ajuda." target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.87 3 3.04 8.78 3.04 15.9c0 2.28.61 4.5 1.78 6.46L3 29l6.84-1.78a13.1 13.1 0 0 0 6.2 1.56h.01c7.16 0 13-5.79 13-12.9 0-3.45-1.35-6.69-3.8-9.13A12.9 12.9 0 0 0 16.04 3Zm0 23.58h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.24-4.06 1.06 1.08-3.94-.26-.41a10.65 10.65 0 0 1-1.65-5.65c0-5.96 4.88-10.8 10.88-10.8 2.9 0 5.63 1.12 7.68 3.16a10.7 10.7 0 0 1 3.18 7.64c0 5.96-4.88 10.8-10.94 10.8Zm5.98-8.09c-.33-.16-1.94-.95-2.24-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.71.08-.33-.16-1.39-.51-2.65-1.63-.98-.87-1.64-1.94-1.83-2.27-.19-.32-.02-.5.14-.66.15-.14.33-.38.49-.57.16-.19.22-.32.33-.54.11-.22.06-.41-.03-.57-.08-.16-.74-1.77-1.02-2.42-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.7s1.17 3.13 1.33 3.35c.16.22 2.3 3.5 5.57 4.9.78.33 1.39.53 1.86.68.78.25 1.49.22 2.05.13.63-.09 1.94-.79 2.21-1.55.27-.76.27-1.41.19-1.55-.08-.14-.3-.22-.63-.38Z"/></svg>
+      <span>Conversar pelo WhatsApp</span>
+    </a>
+  </div>
+</section>
+
 <footer>© <span id="year"></span> RD IMPORTS313 · Participante do programa de afiliados Shopee.</footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Fotos do produto"><div class="dialog"><button class="close" id="close" aria-label="Fechar">×</button><h3 id="modalTitle"></h3><div class="viewer"><img id="large" alt=""></div><div class="gallery-controls"><button id="prev">← Anterior</button><span id="position"></span><button id="next">Próxima →</button></div><div class="thumbs" id="thumbs"></div><a class="buy" id="modalBuy" target="_blank" rel="noopener sponsored">Ver na Shopee →</a></div></div>
+
+<a class="whatsapp-float" href="https://wa.me/5511910562592?text=Ol%C3%A1%21%20Vim%20pelo%20site%20RD%20IMPORTS313%20e%20preciso%20de%20ajuda." target="_blank" rel="noopener" aria-label="Falar com o suporte pelo WhatsApp" title="Fale com nosso suporte pelo WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.87 3 3.04 8.78 3.04 15.9c0 2.28.61 4.5 1.78 6.46L3 29l6.84-1.78a13.1 13.1 0 0 0 6.2 1.56h.01c7.16 0 13-5.79 13-12.9 0-3.45-1.35-6.69-3.8-9.13A12.9 12.9 0 0 0 16.04 3Zm0 23.58h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.24-4.06 1.06 1.08-3.94-.26-.41a10.65 10.65 0 0 1-1.65-5.65c0-5.96 4.88-10.8 10.88-10.8 2.9 0 5.63 1.12 7.68 3.16a10.7 10.7 0 0 1 3.18 7.64c0 5.96-4.88 10.8-10.94 10.8Zm5.98-8.09c-.33-.16-1.94-.95-2.24-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.71.08-.33-.16-1.39-.51-2.65-1.63-.98-.87-1.64-1.94-1.83-2.27-.19-.32-.02-.5.14-.66.15-.14.33-.38.49-.57.16-.19.22-.32.33-.54.11-.22.06-.41-.03-.57-.08-.16-.74-1.77-1.02-2.42-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.7s1.17 3.13 1.33 3.35c.16.22 2.3 3.5 5.57 4.9.78.33 1.39.53 1.86.68.78.25 1.49.22 2.05.13.63-.09 1.94-.79 2.21-1.55.27-.76.27-1.41.19-1.55-.08-.14-.3-.22-.63-.38Z"/></svg>
+</a>
+
+<script async src="https://www.tiktok.com/embed.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://pwrwichpjoqbijleprjw.supabase.co";
