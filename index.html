@@ -9,6 +9,28 @@
 :root{--bg:#090909;--panel:#151515;--line:#292929;--orange:#ff6a00;--muted:#bdbdbd}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:#fff;font-family:Montserrat,Arial,sans-serif;line-height:1.5}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}header{position:sticky;top:0;z-index:10;background:#0b0b0b;border-bottom:1px solid #222}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:900;font-size:clamp(1.1rem,3vw,1.6rem);font-style:italic}.brand b{color:var(--orange)}.brand small{display:block;font-size:.68rem;font-style:normal;font-weight:600;border-top:2px solid var(--orange);padding-top:3px}nav{display:flex;gap:22px;font-size:.85rem;font-weight:700}nav a:hover{color:var(--orange)}.hero{background:radial-gradient(ellipse at 75% 45%,#5a260d 0,transparent 55%),linear-gradient(110deg,#090909,#1b0d05);padding:65px 0;border-bottom:1px solid #292929}.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;margin:0 0 16px;font-weight:900;font-style:italic}.hero h1 span{color:var(--orange)}.hero p{color:#ddd;max-width:570px;font-size:1.08rem}.cta,.buy{display:inline-flex;justify-content:center;align-items:center;background:linear-gradient(100deg,#ff8a1f,#ff5a00);padding:12px 20px;border-radius:9px;font-weight:800;color:white}.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px auto 8px}.benefits div{background:#151515;border:1px solid #242424;border-radius:12px;padding:15px;text-align:center;color:#eee;font-size:.9rem}.section{padding:34px 0}.section h2{font-size:clamp(1.4rem,4vw,2rem);margin:0 0 18px}.section h2 span{color:var(--orange)}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.filters input,.filters select{background:#151515;color:#fff;border:1px solid #333;border-radius:9px;padding:12px;font:inherit}.filters input{flex:1;min-width:200px}.filters select{min-width:190px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{background:var(--panel);border:1px solid #262626;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.cover{height:245px;background:#f1f1f1;position:relative;display:grid;place-items:center;cursor:pointer}.cover img{width:100%;height:100%;object-fit:contain}.count{position:absolute;right:10px;bottom:10px;background:#111d;color:#fff;padding:5px 9px;border-radius:20px;font-size:.75rem}.info{padding:15px;display:flex;flex-direction:column;gap:9px;flex:1}.category{font-size:.72rem;color:var(--orange);font-weight:800;text-transform:uppercase;letter-spacing:.06em}.info h3{font-size:1.05rem;margin:0}.info p{color:var(--muted);font-size:.87rem;margin:0;flex:1}.price{color:var(--orange);font-size:1.08rem;font-weight:900;margin-top:2px}.buy{margin-top:6px;width:100%}.buy:hover,.cta:hover{filter:brightness(1.12)}.disclosure{color:#aaa;font-size:.78rem;margin-top:12px}.cats{display:flex;gap:10px;flex-wrap:wrap}.cat{background:#171717;border:1px solid #333;color:white;border-radius:30px;padding:10px 16px;font:inherit;cursor:pointer}.cat:hover,.cat.active{border-color:var(--orange);color:var(--orange)}footer{border-top:1px solid #222;color:#aaa;text-align:center;padding:26px 0;font-size:.8rem}.modal{position:fixed;inset:0;background:#000d;z-index:30;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.dialog{width:min(760px,100%);background:#151515;border:1px solid #333;border-radius:16px;padding:16px;position:relative}.close{position:absolute;right:12px;top:10px;background:#333;color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:1.3rem;cursor:pointer}.viewer{height:min(55vh,460px);background:#f4f4f4;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}.viewer img{width:100%;height:100%;object-fit:contain}.gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}.gallery-controls button{background:#292929;color:white;border:1px solid #444;padding:9px 15px;border-radius:8px;cursor:pointer}.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.thumbs button{border:2px solid transparent;background:#eee;border-radius:8px;padding:0;width:65px;height:65px;flex:none;overflow:hidden;cursor:pointer}.thumbs button.active{border-color:var(--orange)}.thumbs img{width:100%;height:100%;object-fit:contain}.modal h3{margin:10px 0 0}.modal .buy{margin-top:14px}
 @media(max-width:760px){nav{gap:10px;font-size:.75rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cover{height:190px}.info{padding:11px}.info h3{font-size:.92rem}.info p{font-size:.8rem}.benefits{grid-template-columns:1fr}.hero{padding:48px 0}}
 @media(max-width:480px){.nav{min-height:66px}nav{gap:8px}nav a:nth-child(3){display:none}.cover{height:155px}.wrap{width:calc(100% - 24px)}}
+
+/* Ajuste de altura das fotos para deixar categoria e descrição visíveis */
+.cover{
+  height:160px !important;
+  min-height:160px !important;
+  flex:0 0 160px !important;
+  overflow:hidden;
+}
+.cover img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.info{min-width:0;position:relative;z-index:1}
+@media(max-width:760px){
+  .cover{height:145px !important;min-height:145px !important;flex-basis:145px !important}
+}
+@media(max-width:480px){
+  .cover{height:125px !important;min-height:125px !important;flex-basis:125px !important}
+}
+
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#inicio">RD IMPORTS<b>313</b><small>Achadinhos e ofertas da Shopee</small></a><nav><a href="#inicio">Início</a><a href="#categorias">Categorias</a><a href="#produtos">Produtos</a><a href="#sobre">Sobre</a></nav></div></header>
@@ -28,8 +50,8 @@ const $=s=>document.querySelector(s);let products=[],activeProduct=null,activeIn
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const categories=['Eletrônicos','Suplementos','Beleza','Casa e Cozinha','Ofertas Especiais'];
 function priceLabel(p){if(p.preco_min===undefined||p.preco_max===undefined||p.preco_min===null||p.preco_max===null)return '';const min=Number(p.preco_min),max=Number(p.preco_max);const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});return min===max?fmt(min):fmt(min)+' – '+fmt(max);}
-function render(){const q=$('#search').value.trim().toLowerCase(),cat=$('#filter').value;const shown=products.filter(p=>(!cat||p.cat===cat)&&(!q||(p.nome+' '+p.desc).toLowerCase().includes(q)));$('#grid').innerHTML=shown.length?shown.map(p=>`<article class="card"><div class="cover" data-open="${esc(p.id)}"><img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy"><span class="count">${(p.fotos||[p.foto]).length} fotos · Ver galeria</span></div><div class="info"><span class="category">${esc(p.cat)}</span><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p><div class="price">${esc(priceLabel(p))}</div><a class="buy" href="${esc(p.link)}" target="_blank" rel="noopener sponsored">Comprar na Shopee →</a></div></article>`).join(''):'<p>Nenhum produto encontrado.</p>';}
-function openGallery(id){activeProduct=products.find(p=>p.id===id);if(!activeProduct)return;activeIndex=0;$('#modalTitle').textContent=activeProduct.nome;$('#modalBuy').href=activeProduct.link;updateGallery();$('#modal').classList.add('open');document.body.style.overflow='hidden'}
+function render(){const q=$('#search').value.trim().toLowerCase(),cat=$('#filter').value;const shown=products.filter(p=>(!cat||p.cat===cat)&&(!q||(p.nome+' '+p.desc).toLowerCase().includes(q)));$('#grid').innerHTML=shown.length?shown.map(p=>`<article class="card"><div class="cover" data-open="${esc(p.id)}"><img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy"><span class="count">${(p.fotos||[p.foto]).length} fotos · Ver galeria</span></div><div class="info"><span class="category">${esc(p.cat)}</span><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p><div class="price">${esc(priceLabel(p))}</div><a class="buy" href="${esc(p.link)}" data-track-product="${esc(p.id)}" target="_blank" rel="noopener sponsored">Comprar na Shopee →</a></div></article>`).join(''):'<p>Nenhum produto encontrado.</p>';}
+function openGallery(id){activeProduct=products.find(p=>p.id===id);if(!activeProduct)return;activeIndex=0;$('#modalTitle').textContent=activeProduct.nome;$('#modalBuy').href=activeProduct.link;$('#modalBuy').dataset.trackProduct=activeProduct.id;updateGallery();$('#modal').classList.add('open');document.body.style.overflow='hidden'}
 function updateGallery(){const imgs=activeProduct.fotos?.length?activeProduct.fotos:[activeProduct.foto];$('#large').src=imgs[activeIndex];$('#large').alt=activeProduct.nome;$('#position').textContent=`${activeIndex+1} / ${imgs.length}`;$('#thumbs').innerHTML=imgs.map((src,i)=>`<button class="${i===activeIndex?'active':''}" data-thumb="${i}" aria-label="Foto ${i+1}"><img src="${src}" alt=""></button>`).join('');$('#prev').disabled=imgs.length<2;$('#next').disabled=imgs.length<2}
 function closeGallery(){$('#modal').classList.remove('open');document.body.style.overflow=''}
 async function init(){try{
@@ -72,5 +94,42 @@ async function init(){try{
  }
  products=[...merged.values()];
  }catch(e){$('#grid').innerHTML='<p>Não foi possível carregar os produtos. Atualize a página ou tente novamente mais tarde.</p>';return}$('#filter').innerHTML='<option value="">Todas as categorias</option>'+categories.map(c=>`<option>${c}</option>`).join('');$('#cats').innerHTML=categories.map(c=>`<button class="cat" data-cat="${c}">${c}</button>`).join('');render();}
+// Registra cliques de compra no Supabase sem coletar dados pessoais.
+async function recordProductClick(productId){
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(productId||''))) return;
+  const {error}=await supabaseClient.from('product_clicks').insert({product_id:productId});
+  if(error) console.warn('Não foi possível registrar o clique:',error.message);
+}
+document.addEventListener('click',async e=>{
+  const link=e.target.closest('a.buy[data-track-product]');
+  if(!link) return;
+  e.preventDefault();
+  const destination=link.href;
+  const productId=link.dataset.trackProduct;
+  const tab=window.open('about:blank','_blank');
+  if(tab) tab.opener=null;
+  try{await recordProductClick(productId);}catch(err){console.warn('Falha no registro do clique:',err);}
+  if(tab) tab.location.href=destination;
+  else window.location.href=destination;
+});
+
+async function registerProductClick(productId){
+  try{
+    const {error}=await supabaseClient.from('product_clicks').insert({product_id:productId});
+    if(error)console.warn('Não foi possível registrar o clique:',error.message);
+  }catch(err){console.warn('Falha ao registrar clique:',err)}
+}
+document.addEventListener('click',async e=>{
+  const link=e.target.closest('a[data-track-product]');
+  if(!link)return;
+  e.preventDefault();
+  const destination=link.href;
+  const productId=link.dataset.trackProduct;
+  const tab=window.open('about:blank','_blank');
+  await registerProductClick(productId);
+  if(tab)tab.location.href=destination;
+  else window.location.href=destination;
+});
+
 $('#grid').addEventListener('click',e=>{const el=e.target.closest('[data-open]');if(el)openGallery(el.dataset.open)});$('#search').addEventListener('input',render);$('#filter').addEventListener('change',render);$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;$('#filter').value=b.dataset.cat;render();$('#produtos').scrollIntoView()});$('#close').onclick=closeGallery;$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))closeGallery()});$('#prev').onclick=()=>{const n=activeProduct.fotos.length;activeIndex=(activeIndex-1+n)%n;updateGallery()};$('#next').onclick=()=>{const n=activeProduct.fotos.length;activeIndex=(activeIndex+1)%n;updateGallery()};$('#thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-thumb]');if(b){activeIndex=Number(b.dataset.thumb);updateGallery()}});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGallery();if(!activeProduct)return;if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()});$('#year').textContent=new Date().getFullYear();init();
 </script></body></html>
