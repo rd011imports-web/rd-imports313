@@ -10,25 +10,37 @@
 @media(max-width:760px){nav{gap:10px;font-size:.75rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cover{height:190px}.info{padding:11px}.info h3{font-size:.92rem}.info p{font-size:.8rem}.benefits{grid-template-columns:1fr}.hero{padding:48px 0}}
 @media(max-width:480px){.nav{min-height:66px}nav{gap:8px}nav a:nth-child(3){display:none}.cover{height:155px}.wrap{width:calc(100% - 24px)}}
 
-/* Ajuste de altura das fotos para deixar categoria e descrição visíveis */
+/* Layout ajustado: mais espaço para fotos no computador, mantendo o celular */
 .cover{
-  height:160px !important;
-  min-height:160px !important;
-  flex:0 0 160px !important;
+  height:260px !important;
+  min-height:260px !important;
+  flex:0 0 260px !important;
   overflow:hidden;
+  background:#f1f1f1;
 }
 .cover img{
   display:block;
   width:100%;
   height:100%;
+  max-width:100%;
+  max-height:100%;
   object-fit:contain;
+  object-position:center;
 }
-.info{min-width:0;position:relative;z-index:1}
+.info{
+  min-width:0;
+  position:relative;
+  z-index:1;
+  flex:1 1 auto;
+}
+@media(max-width:1000px){
+  .cover{height:220px !important;min-height:220px !important;flex-basis:220px !important}
+}
 @media(max-width:760px){
-  .cover{height:145px !important;min-height:145px !important;flex-basis:145px !important}
+  .cover{height:200px !important;min-height:200px !important;flex-basis:200px !important}
 }
 @media(max-width:480px){
-  .cover{height:125px !important;min-height:125px !important;flex-basis:125px !important}
+  .cover{height:180px !important;min-height:180px !important;flex-basis:180px !important}
 }
 
 </style></head>
