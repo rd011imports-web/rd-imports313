@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel | RD IMPORTS313</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--line:#303030;--orange:#ff6a00;--muted:#bdbdbd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px Arial,sans-serif}.wrap{width:min(1050px,calc(100% - 28px));margin:30px auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}h1 span{color:var(--orange)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+input,textarea,select{width:100%;padding:12px;margin:6px 0 13px;border-radius:8px;border:1px solid #444;background:#0d0d0d;color:white;font:inherit}textarea{min-height:85px}
+label{font-weight:700;font-size:13px}button{border:0;border-radius:8px;background:var(--orange);color:#fff;padding:11px 16px;font-weight:700;cursor:pointer}button.secondary{background:#333}button.danger{background:#a83232}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.product{display:flex;align-items:center;gap:12px;border-top:1px solid #333;padding:12px 0}
+.product img{width:65px;height:65px;object-fit:contain;background:#eee;border-radius:8px}.grow{flex:1}.muted{color:var(--muted);font-size:13px}.hidden{display:none}#status{white-space:pre-wrap;color:#ffd0a8;margin:10px 0}
+@media(max-width:650px){.row{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+</style></head><body><main class="wrap">
+<header><h1>RD IMPORTS<span>313</span> · Painel</h1><button id="logout" class="secondary hidden">Sair</button></header>
+<div id="status">Conectando...</div>
+<section id="login" class="panel hidden"><h2>Entrar no painel</h2><label>E-mail</label><input id="email" type="email" autocomplete="username">
+<label>Senha</label><input id="password" type="password" autocomplete="current-password"><button id="loginBtn">Entrar</button></section>
+<section id="app" class="hidden">
+<form id="productForm" class="panel"><h2 id="formTitle">Adicionar produto</h2><input id="productId" type="hidden">
+<label>Nome</label><input id="nome" required maxlength="140">
+<div class="row"><div><label>Categoria</label><select id="cat"><option>Eletrônicos</option><option>Suplementos</option><option>Beleza</option><option>Casa e Cozinha</option><option>Ofertas Especiais</option></select></div>
+<div><label>Ativo?</label><select id="ativo"><option value="true">Sim</option><option value="false">Não</option></select></div></div>
+<label>Descrição</label><textarea id="desc"></textarea>
+<div class="row"><div><label>Preço mínimo (R$)</label><input id="precoMin" type="number" min="0" step="0.01" required></div><div><label>Preço máximo (R$)</label><input id="precoMax" type="number" min="0" step="0.01" required></div></div>
+<label>Link de afiliado Shopee</label><input id="link" type="url" required>
+<label>Fotos (selecione várias)</label><input id="images" type="file" accept="image/*" multiple>
+<p class="muted">As fotos serão adicionadas à galeria. A primeira foto enviada será a capa quando o produto ainda não tiver capa.</p>
+<div class="row"><button type="submit" id="saveBtn">Salvar produto</button><button type="button" id="clearBtn" class="secondary">Limpar</button></div></form>
+<section class="panel"><h2>Produtos cadastrados</h2><div id="products">Carregando...</div></section></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db=window.supabase.createClient("https://pwrwichpjoqbijleprjw.supabase.co","sb_publishable_34R2i1HzSC_R8pu8bbJvWA__tHFAF28"),$=id=>document.getElementById(id);let currentUser=null;
+function status(s){$('status').textContent=s}function show(on){$('login').classList.toggle('hidden',on);$('app').classList.toggle('hidden',!on);$('logout').classList.toggle('hidden',!on)}
+async function verifyAdmin(){const {data,error}=await db.from('admins').select('user_id').eq('user_id',currentUser.id).maybeSingle();if(error)throw error;if(!data)throw Error('Conta sem permissão de administrador.');}
+async function boot(){const {data,error}=await db.auth.getSession();if(error)throw error;currentUser=data.session?.user||null;show(!!currentUser);if(currentUser){await verifyAdmin();status('Acesso administrativo autorizado.');await load()}else status('Entre com seu e-mail e senha.')}
+$('loginBtn').onclick=async()=>{status('Entrando...');const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){status(error.message);return}currentUser=data.user;try{show(true);await verifyAdmin();status('Login autorizado.');await load()}catch(e){await db.auth.signOut();show(false);status(e.message)}};
+$('logout').onclick=async()=>{await db.auth.signOut();currentUser=null;show(false);status('Você saiu do painel.')};
+function reset(){$('productForm').reset();$('productId').value='';$('formTitle').textContent='Adicionar produto';$('saveBtn').textContent='Salvar produto'}$('clearBtn').onclick=reset;
+function slug(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9._-]/g,'-')}
+async function upload(files,id){let urls=[];for(const f of files){if(!f.type.startsWith('image/'))throw Error('Envie apenas imagens.');const path=id+'/'+crypto.randomUUID()+'-'+slug(f.name);const {error}=await db.storage.from('product-images').upload(path,f,{contentType:f.type});if(error)throw error;urls.push(db.storage.from('product-images').getPublicUrl(path).data.publicUrl)}return urls}
+$('productForm').onsubmit=async e=>{e.preventDefault();$('saveBtn').disabled=true;try{const id=$('productId').value||crypto.randomUUID(),min=Number($('precoMin').value),max=Number($('precoMax').value);if(min<0||max<min)throw Error('Confira os valores dos preços.');const payload={id,nome:$('nome').value.trim(),categoria:$('cat').value,descricao:$('desc').value.trim(),preco_min:min,preco_max:max,link_afiliado:$('link').value.trim(),ativo:$('ativo').value==='true',updated_at:new Date().toISOString()};const {error}=await db.from('products').upsert(payload);if(error)throw error;const files=[...$('images').files];if(files.length){const urls=await upload(files,id);const {data:old,error:readErr}=await db.from('product_images').select('ordem').eq('product_id',id).order('ordem',{ascending:false}).limit(1);if(readErr)throw readErr;let n=old?.length?old[0].ordem+1:0;const {error:imgErr}=await db.from('product_images').insert(urls.map(image_url=>({product_id:id,image_url,ordem:n++})));if(imgErr)throw imgErr;if(!payload.foto_capa)await db.from('products').update({foto_capa:urls[0]}).eq('id',id)}status('Produto salvo!');reset();await load()}catch(err){status('Erro: '+err.message)}finally{$('saveBtn').disabled=false}};
+async function load(){const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error)throw error;$('products').innerHTML='';if(!data.length){$('products').textContent='Nenhum produto cadastrado.';return}for(const p of data){const el=document.createElement('div');el.className='product';if(p.foto_capa){const im=document.createElement('img');im.src=p.foto_capa;el.append(im)}const g=document.createElement('div');g.className='grow';const b=document.createElement('b');b.textContent=p.nome;const m=document.createElement('div');m.className='muted';m.textContent=p.categoria+' · R$ '+Number(p.preco_min).toFixed(2)+' – R$ '+Number(p.preco_max).toFixed(2)+' · '+(p.ativo?'Ativo':'Inativo');g.append(b,m);el.append(g);const ed=document.createElement('button');ed.className='secondary';ed.textContent='Editar';ed.onclick=()=>edit(p.id);const del=document.createElement('button');del.className='danger';del.textContent='Excluir';del.onclick=()=>removeProduct(p.id);el.append(ed,del);$('products').append(el)}}
+async function edit(id){const {data:p,error}=await db.from('products').select('*').eq('id',id).single();if(error){status(error.message);return}$('productId').value=p.id;$('nome').value=p.nome;$('cat').value=p.categoria;$('desc').value=p.descricao||'';$('precoMin').value=p.preco_min;$('precoMax').value=p.preco_max;$('link').value=p.link_afiliado;$('ativo').value=String(p.ativo);$('formTitle').textContent='Editar produto';$('saveBtn').textContent='Atualizar';window.scrollTo({top:0,behavior:'smooth'})}
+async function removeProduct(id){if(!confirm('Excluir este produto?'))return;const {error}=await db.from('products').delete().eq('id',id);if(error){status(error.message);return}status('Produto excluído.');await load()}
+boot().catch(e=>status('Erro de conexão/permissão: '+e.message));
+</script></body></html>
