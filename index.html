@@ -46,11 +46,14 @@ async function init(){try{
   if(imageError)throw imageError;
   dynamic=live.map(p=>{const gallery=(images||[]).filter(i=>i.product_id===p.id).map(i=>i.image_url);return {id:p.id,nome:p.nome,cat:p.categoria,desc:p.descricao||'',link:p.link_afiliado,foto:p.foto_capa||gallery[0]||'',fotos:gallery.length?gallery:(p.foto_capa?[p.foto_capa]:[]),preco_min:p.preco_min,preco_max:p.preco_max};});
  }
- // Mantém os produtos antigos até que sejam cadastrados no painel.
- // Quando um produto do banco tiver o mesmo nome, ele substitui o item antigo.
- const keyName=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
- const merged=new Map(legacy.map(item=>[keyName(item.nome),item]));
- dynamic.forEach(item=>merged.set(keyName(item.nome),item));
+ // Mantém produtos antigos ainda não migrados, mas evita duplicar os
+ // que já foram cadastrados no painel, mesmo que o nome tenha sido ajustado.
+ const keyName=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+ const productGroup=s=>{const n=keyName(s);if(n.includes('smartwatch')||n.includes('s11'))return 'smartwatch-s11';if(n.includes('creatina')||n.includes('creatine')||n.includes('darklab'))return 'creatina-darklab';if(n.includes('gloss')||n.includes('franbo')||n.includes('franciny'))return 'gloss-franboesa';if(n.includes('organizador')&&n.includes('cosmet'))return 'organizador-cosmeticos';return null;};
+ const migratedGroups=new Set(dynamic.map(item=>productGroup(item.nome)).filter(Boolean));
+ const merged=new Map();
+ legacy.forEach(item=>{const group=productGroup(item.nome);if(group && migratedGroups.has(group))return;merged.set(group||keyName(item.nome),item);});
+ dynamic.forEach(item=>merged.set(productGroup(item.nome)||keyName(item.nome),item));
  products=[...merged.values()];
  }catch(e){$('#grid').innerHTML='<p>Não foi possível carregar os produtos. Atualize a página ou tente novamente mais tarde.</p>';return}$('#filter').innerHTML='<option value="">Todas as categorias</option>'+categories.map(c=>`<option>${c}</option>`).join('');$('#cats').innerHTML=categories.map(c=>`<button class="cat" data-cat="${c}">${c}</button>`).join('');render();}
 $('#grid').addEventListener('click',e=>{const el=e.target.closest('[data-open]');if(el)openGallery(el.dataset.open)});$('#search').addEventListener('input',render);$('#filter').addEventListener('change',render);$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;$('#filter').value=b.dataset.cat;render();$('#produtos').scrollIntoView()});$('#close').onclick=closeGallery;$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))closeGallery()});$('#prev').onclick=()=>{const n=activeProduct.fotos.length;activeIndex=(activeIndex-1+n)%n;updateGallery()};$('#next').onclick=()=>{const n=activeProduct.fotos.length;activeIndex=(activeIndex+1)%n;updateGallery()};$('#thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-thumb]');if(b){activeIndex=Number(b.dataset.thumb);updateGallery()}});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGallery();if(!activeProduct)return;if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()});$('#year').textContent=new Date().getFullYear();init();
