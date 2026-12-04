@@ -1,0 +1,38 @@
+[
+  {
+    "id": "smartwatch-s11-pro-mini",
+    "nome": "Smartwatch S11 Pro Mini",
+    "desc": "Tecnologia, estilo e praticidade no seu dia a dia.",
+    "cat": "Eletrônicos",
+    "preco": "",
+    "link": "",
+    "foto": ""
+  },
+  {
+    "id": "dark-lab-pure-creatine",
+    "nome": "Dark Lab Pure Creatine",
+    "desc": "Mais desempenho e força nos seus treinos.",
+    "cat": "Suplementos",
+    "preco": "",
+    "link": "",
+    "foto": ""
+  },
+  {
+    "id": "organizador-maquiagem-360",
+    "nome": "Organizador de Maquiagem 360°",
+    "desc": "Praticidade e organização para sua penteadeira.",
+    "cat": "Beleza",
+    "preco": "",
+    "link": "",
+    "foto": ""
+  },
+  {
+    "id": "escova-2-em-1-dispenser",
+    "nome": "Escova 2 em 1 com Dispenser",
+    "desc": "Limpeza prática e eficiente para sua cozinha.",
+    "cat": "Casa e Cozinha",
+    "preco": "",
+    "link": "",
+    "foto": ""
+  }
+]
